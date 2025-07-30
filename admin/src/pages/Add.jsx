@@ -8,9 +8,9 @@ import { toast } from 'react-toastify'
 const Add = ({token}) => {
 
     const [image1,setImage1] = useState(false);
-    const [image2,setImage2] = useState(false)
-    const [image3,setImage3] = useState(false)
-    const [image4,setImage4] = useState(false)
+    const [image2,setImage2] = useState(false);
+    const [image3,setImage3] = useState(false);
+    const [image4,setImage4] = useState(false);
 
     const [name,setName] = useState("")
     const [description,setDescription] = useState("");

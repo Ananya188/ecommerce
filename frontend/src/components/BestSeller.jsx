@@ -17,7 +17,7 @@ const BestSeller = () => {
         <div className='text-center text-3xl py-8'>
             <Title text1={'BEST'} text2={'SELLERS'} />
             <p className='w-3/4 m-auto text-xs sm:text-sm md:text-base text-gray-600'>
-            entertainment, a tagline is a short text which serves to clarify a thought for, or is designed with a form of, dramatic effect. 
+                Trusted by thousands, loved by all—our bestselling items are the ones you need right now.”
             </p>
         </div>
 

@@ -1,0 +1,289 @@
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":"10","maxPrice":"10000","minPrice":"0","order":"desc","page":"1","search":null,"sortBy":"date","subcategory":null},"route":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10","timestamp":"2025-10-15T04:44:31.575Z","userId":"Guest"},"timestamp":"2025-10-15T04:44:31.577Z"}
+{"level":"info","message":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10 304 - - 177.212 ms -","timestamp":"2025-10-15T04:44:31.752Z"}
+{"level":"info","message":{"action":"List Data","body":null,"ip":"::1","query":null,"route":"GET /api/admin/list?","timestamp":"2025-10-15T06:01:01.019Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T06:01:01.019Z"}
+{"level":"warn","message":"Unauthorized access attempt by user admin123@gmail.in","timestamp":"2025-10-15T06:01:01.020Z"}
+{"level":"info","message":"GET /api/admin/list? 403 47 - 88.176 ms -","timestamp":"2025-10-15T06:01:01.021Z"}
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":"10","maxPrice":"10000","minPrice":"0","order":"desc","page":"1","search":null,"sortBy":"date","subcategory":null},"route":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10","timestamp":"2025-10-15T06:04:15.230Z","userId":"Guest"},"timestamp":"2025-10-15T06:04:15.230Z"}
+{"level":"info","message":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10 304 - - 54.902 ms -","timestamp":"2025-10-15T06:04:15.284Z"}
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":"10","maxPrice":"10000","minPrice":"0","order":"desc","page":"1","search":null,"sortBy":"date","subcategory":null},"route":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10","timestamp":"2025-10-15T06:05:11.611Z","userId":"Guest"},"timestamp":"2025-10-15T06:05:11.611Z"}
+{"level":"info","message":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10 304 - - 8.889 ms -","timestamp":"2025-10-15T06:05:11.620Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:40:05.122Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:40:06.926Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:41:37.615Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:41:39.635Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:41:41.313Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:41:42.331Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:41:43.513Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:41:46.341Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:41:49.313Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:41:54.682Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:41:58.827Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:42:01.261Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:42:03.283Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:42:11.445Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:42:15.926Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:42:39.233Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:42:53.303Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:46:00.186Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:46:02.792Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T06:53:41.951Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:00:27.916Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:00:30.164Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:00:34.375Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:00:40.125Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:00:41.699Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:00:46.882Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:00:49.007Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:00:53.209Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:00:57.655Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:01:07.237Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:01:08.913Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:01:11.557Z"}
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":10,"maxPrice":null,"minPrice":null,"order":"desc","page":1,"search":null,"sortBy":"createdAt","subcategory":null},"route":"GET /api/product/list","timestamp":"2025-10-15T07:11:21.582Z","userId":"Guest"},"timestamp":"2025-10-15T07:11:21.584Z"}
+{"level":"info","message":"GET /api/product/list 304 - - 208.704 ms -","timestamp":"2025-10-15T07:11:21.787Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:20:06.274Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:20:15.511Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:20:22.511Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:20:24.764Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:20:52.630Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:20:53.979Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:21:00.958Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:21:06.572Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:23:41.535Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:23:46.065Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:23:48.940Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:23:50.254Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:23:53.888Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:23:56.314Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:24:00.909Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:24:03.612Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:24:06.391Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:24:08.569Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:24:17.197Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:24:19.274Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:24:20.835Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:24:22.282Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:24:24.319Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:24:48.665Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:24:58.512Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:24:59.992Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:25:03.074Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:25:07.009Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:25:09.141Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:25:22.017Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:25:24.494Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:25:25.690Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:25:27.544Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:25:32.999Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:25:36.042Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:25:38.179Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:27:50.850Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:27:52.539Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:27:56.802Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:27:58.320Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:00.760Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:05.728Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:08.717Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:16.250Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:20.483Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:29.803Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:31.059Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:34.267Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:37.223Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:40.849Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:43.233Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:44.605Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:48.910Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:52.738Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:54.897Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:28:57.054Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:29:01.752Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:29:03.259Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:31:39.604Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:31:41.633Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:31:44.366Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:31:48.404Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:31:57.934Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:04.201Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:06.625Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:11.037Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:13.023Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:21.373Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:24.260Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:26.129Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:36.821Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:41.391Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:42.886Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:45.160Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:46.650Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:53.853Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:32:57.823Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:33:00.309Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:33:02.776Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:33:04.783Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:33:10.430Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:33:13.282Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:33:16.602Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:34:40.786Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T07:34:49.455Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T11:45:10.271Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T11:45:22.781Z"}
+{"level":"info","message":{"action":"Login Admin","body":{"email":"admin123@gmail.in","password":"admin2006"},"ip":"::1","query":null,"route":"POST /api/admin/login","timestamp":"2025-10-15T11:45:29.444Z","userId":"Guest"},"timestamp":"2025-10-15T11:45:29.444Z"}
+{"level":"info","message":"Admin logged in: admin123@gmail.in","timestamp":"2025-10-15T11:45:29.608Z"}
+{"level":"info","message":"POST /api/admin/login 200 218 - 165.756 ms {\"email\":\"admin123@gmail.in\",\"password\":\"***\"}","timestamp":"2025-10-15T11:45:29.609Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T11:46:56.747Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T11:46:58.367Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T11:46:59.838Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T11:47:01.478Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T11:47:03.624Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T11:47:07.541Z"}
+{"level":"info","message":{"action":"Create Category","body":{"description":"All types of clothing","name":"Clothing_Line"},"ip":"::1","query":null,"route":"POST /api/category/add-cat","timestamp":"2025-10-15T11:49:20.945Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T11:49:20.945Z"}
+{"level":"info","message":"Category created: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T11:49:20.962Z"}
+{"level":"info","message":"POST /api/category/add-cat 201 266 - 38.222 ms {\"name\":\"Clothing_Line\",\"description\":\"All types of clothing\"}","timestamp":"2025-10-15T11:49:20.964Z"}
+{"level":"info","message":{"action":"Create Category","body":{"description":"Varity is of clothing","name":"Ananya Boutique","parent":"68ef8a400a909b8a64d66643"},"ip":"::1","query":null,"route":"POST /api/category/add-cat","timestamp":"2025-10-15T11:50:48.798Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T11:50:48.799Z"}
+{"level":"info","message":"Category created: 68ef8a980a909b8a64d66646","timestamp":"2025-10-15T11:50:48.807Z"}
+{"level":"info","message":"POST /api/category/add-cat 201 292 - 22.204 ms {\"name\":\"Ananya Boutique\",\"description\":\"Varity is of clothing\",\"parent\":\"68ef8a400a909b8a64d66643\"}","timestamp":"2025-10-15T11:50:48.809Z"}
+{"level":"info","message":{"action":"Get Category By Id","body":null,"ip":"::1","query":null,"route":"GET /api/category/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T11:52:06.260Z","userId":"Guest"},"timestamp":"2025-10-15T11:52:06.260Z"}
+{"level":"info","message":"Fetched category: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T11:52:06.284Z"}
+{"level":"info","message":"GET /api/category/68ef8a400a909b8a64d66643 200 577 - 29.030 ms -","timestamp":"2025-10-15T11:52:06.288Z"}
+{"level":"info","message":"POST /api/order/list 404 154 - 4.281 ms {}","timestamp":"2025-10-15T11:54:50.816Z"}
+{"level":"info","message":{"action":"List Data","body":null,"ip":"::1","query":null,"route":"GET /api/admin/list?","timestamp":"2025-10-15T11:55:06.315Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T11:55:06.315Z"}
+{"level":"warn","message":"Unauthorized access attempt by user admin123@gmail.in","timestamp":"2025-10-15T11:55:06.316Z"}
+{"level":"info","message":"GET /api/admin/list? 403 47 - 42.897 ms -","timestamp":"2025-10-15T11:55:06.317Z"}
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":"10","maxPrice":"10000","minPrice":"0","order":"desc","page":"1","search":null,"sortBy":"date","subcategory":null},"route":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10","timestamp":"2025-10-15T11:57:23.609Z","userId":"Guest"},"timestamp":"2025-10-15T11:57:23.610Z"}
+{"level":"info","message":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10 304 - - 62.672 ms -","timestamp":"2025-10-15T11:57:23.670Z"}
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":10,"maxPrice":null,"minPrice":null,"order":"desc","page":1,"search":null,"sortBy":"createdAt","subcategory":null},"route":"GET /api/product/list","timestamp":"2025-10-15T12:09:44.136Z","userId":"Guest"},"timestamp":"2025-10-15T12:09:44.138Z"}
+{"level":"info","message":"GET /api/product/list 304 - - 187.309 ms -","timestamp":"2025-10-15T12:09:44.321Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T12:23:47.529Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T12:23:48.584Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T12:23:50.337Z"}
+{"level":"info","message":"PUT /api/category/update/68ef8a400a909b8a64d66643 401 44 - 1.540 ms {\"name\":\"Jagradti\"}","timestamp":"2025-10-15T12:25:03.272Z"}
+{"level":"info","message":{"action":"Update Category","body":{"name":"Jagradti"},"ip":"::1","query":null,"route":"PUT /api/category/update/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:25:10.503Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T12:25:10.504Z"}
+{"level":"info","message":"Updated category: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:25:10.533Z"}
+{"level":"info","message":"PUT /api/category/update/68ef8a400a909b8a64d66643 200 256 - 54.491 ms {\"name\":\"Jagradti\"}","timestamp":"2025-10-15T12:25:10.535Z"}
+{"level":"info","message":{"action":"Get Category By Id","body":null,"ip":"::1","query":null,"route":"GET /api/category/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:25:22.695Z","userId":"Guest"},"timestamp":"2025-10-15T12:25:22.695Z"}
+{"level":"info","message":"Fetched category: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:25:22.715Z"}
+{"level":"info","message":"GET /api/category/68ef8a400a909b8a64d66643 200 567 - 22.704 ms -","timestamp":"2025-10-15T12:25:22.717Z"}
+{"level":"info","message":{"action":"Update Category","body":{"name":"Clothing-Line"},"ip":"::1","query":null,"route":"PUT /api/category/update/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:26:02.280Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T12:26:02.280Z"}
+{"level":"info","message":"Updated category: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:26:02.288Z"}
+{"level":"info","message":"PUT /api/category/update/68ef8a400a909b8a64d66643 200 266 - 13.657 ms {\"name\":\"Clothing-Line\"}","timestamp":"2025-10-15T12:26:02.289Z"}
+{"level":"info","message":{"action":"Update Category","body":{"name":"Clothing-Line","parent":"68ef8a400a909b8a64d66643"},"ip":"::1","query":null,"route":"PUT /api/category/update/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:26:18.423Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T12:26:18.423Z"}
+{"level":"info","message":"Updated category: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:26:18.430Z"}
+{"level":"info","message":"PUT /api/category/update/68ef8a400a909b8a64d66643 200 288 - 11.854 ms {\"name\":\"Clothing-Line\",\"parent\":\"68ef8a400a909b8a64d66643\"}","timestamp":"2025-10-15T12:26:18.432Z"}
+{"level":"info","message":{"action":"Update Category","body":{"name":"Jagradti","parent":"68ef8a400a909b8a64d66643"},"ip":"::1","query":null,"route":"PUT /api/category/update/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:26:39.635Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T12:26:39.635Z"}
+{"level":"info","message":"Updated category: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:26:39.639Z"}
+{"level":"info","message":"PUT /api/category/update/68ef8a400a909b8a64d66643 200 278 - 9.866 ms {\"name\":\"Jagradti\",\"parent\":\"68ef8a400a909b8a64d66643\"}","timestamp":"2025-10-15T12:26:39.640Z"}
+{"level":"info","message":{"action":"Get Category By Id","body":null,"ip":"::1","query":null,"route":"GET /api/category/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:26:43.438Z","userId":"Guest"},"timestamp":"2025-10-15T12:26:43.438Z"}
+{"level":"info","message":"Fetched category: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:26:43.443Z"}
+{"level":"info","message":"GET /api/category/68ef8a400a909b8a64d66643 200 868 - 6.885 ms -","timestamp":"2025-10-15T12:26:43.445Z"}
+{"level":"info","message":{"action":"Update Category","body":{"name":"Clothing-Line","parent":"68ef8a400a909b8a64d66643"},"ip":"::1","query":null,"route":"PUT /api/category/update/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:27:05.034Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T12:27:05.034Z"}
+{"level":"info","message":"Updated category: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:27:05.038Z"}
+{"level":"info","message":"PUT /api/category/update/68ef8a400a909b8a64d66643 200 288 - 9.231 ms {\"name\":\"Clothing-Line\",\"parent\":\"68ef8a400a909b8a64d66643\"}","timestamp":"2025-10-15T12:27:05.039Z"}
+{"level":"info","message":{"action":"Get Category By Id","body":null,"ip":"::1","query":null,"route":"GET /api/category/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:27:32.031Z","userId":"Guest"},"timestamp":"2025-10-15T12:27:32.032Z"}
+{"level":"info","message":"Fetched category: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:27:32.043Z"}
+{"level":"info","message":"GET /api/category/68ef8a400a909b8a64d66643 200 888 - 13.642 ms -","timestamp":"2025-10-15T12:27:32.045Z"}
+{"level":"info","message":{"action":"Update Category","body":{"name":"Jagradti"},"ip":"::1","query":null,"route":"PUT /api/category/update/8ef8a980a909b8a64d66646","timestamp":"2025-10-15T12:28:14.771Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T12:28:14.771Z"}
+{"kind":"ObjectId","level":"error","message":"Failed to update category: 8ef8a980a909b8a64d66646 Cast to ObjectId failed for value \"8ef8a980a909b8a64d66646\" (type string) at path \"_id\" for model \"Category\"","path":"_id","reason":{},"stack":"CastError: Cast to ObjectId failed for value \"8ef8a980a909b8a64d66646\" (type string) at path \"_id\" for model \"Category\"\n    at SchemaObjectId.cast (/Users/ananyadutta/Desktop/Project file/NitiNuton-1/backend/node_modules/mongoose/lib/schema/objectId.js:251:11)\n    at SchemaType.applySetters (/Users/ananyadutta/Desktop/Project file/NitiNuton-1/backend/node_modules/mongoose/lib/schemaType.js:1255:12)\n    at SchemaType.castForQuery (/Users/ananyadutta/Desktop/Project file/NitiNuton-1/backend/node_modules/mongoose/lib/schemaType.js:1673:17)\n    at cast (/Users/ananyadutta/Desktop/Project file/NitiNuton-1/backend/node_modules/mongoose/lib/cast.js:390:32)\n    at Query.cast (/Users/ananyadutta/Desktop/Project file/NitiNuton-1/backend/node_modules/mongoose/lib/query.js:5055:12)\n    at Query._castConditions (/Users/ananyadutta/Desktop/Project file/NitiNuton-1/backend/node_modules/mongoose/lib/query.js:2351:10)\n    at model.Query._findOne (/Users/ananyadutta/Desktop/Project file/NitiNuton-1/backend/node_modules/mongoose/lib/query.js:2674:8)\n    at model.Query.exec (/Users/ananyadutta/Desktop/Project file/NitiNuton-1/backend/node_modules/mongoose/lib/query.js:4604:80)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async updateCategory (file:///Users/ananyadutta/Desktop/Project%20file/NitiNuton-1/backend/src/controllers/categoryController.js:62:22)","stringValue":"\"8ef8a980a909b8a64d66646\"","timestamp":"2025-10-15T12:28:14.774Z","value":"8ef8a980a909b8a64d66646","valueType":"string"}
+{"level":"info","message":"PUT /api/category/update/8ef8a980a909b8a64d66646 500 128 - 16.426 ms {\"name\":\"Jagradti\"}","timestamp":"2025-10-15T12:28:14.776Z"}
+{"level":"info","message":{"action":"Update Category","body":{"name":"Jagradti"},"ip":"::1","query":null,"route":"PUT /api/category/update/68ef8a980a909b8a64d66646","timestamp":"2025-10-15T12:28:40.551Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T12:28:40.551Z"}
+{"level":"info","message":"Updated category: 68ef8a980a909b8a64d66646","timestamp":"2025-10-15T12:28:40.569Z"}
+{"level":"info","message":"PUT /api/category/update/68ef8a980a909b8a64d66646 200 278 - 26.421 ms {\"name\":\"Jagradti\"}","timestamp":"2025-10-15T12:28:40.570Z"}
+{"level":"info","message":{"action":"Get Category By Id","body":null,"ip":"::1","query":null,"route":"GET /api/category/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:28:45.170Z","userId":"Guest"},"timestamp":"2025-10-15T12:28:45.170Z"}
+{"level":"info","message":"Fetched category: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:28:45.190Z"}
+{"level":"info","message":"GET /api/category/68ef8a400a909b8a64d66643 200 874 - 20.551 ms -","timestamp":"2025-10-15T12:28:45.191Z"}
+{"level":"info","message":"DELETE /api/category/68ef8a400a909b8a64d66643 401 44 - 0.573 ms -","timestamp":"2025-10-15T12:29:38.149Z"}
+{"level":"info","message":{"action":"Delete Category","body":null,"ip":"::1","query":null,"route":"DELETE /api/category/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:29:44.811Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T12:29:44.811Z"}
+{"level":"error","message":"Failed to delete category: 68ef8a400a909b8a64d66643 category.remove is not a function","stack":"TypeError: category.remove is not a function\n    at deleteCategory (file:///Users/ananyadutta/Desktop/Project%20file/NitiNuton-1/backend/src/controllers/categoryController.js:94:20)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)","timestamp":"2025-10-15T12:29:44.828Z"}
+{"level":"info","message":"DELETE /api/category/68ef8a400a909b8a64d66643 500 47 - 23.095 ms -","timestamp":"2025-10-15T12:29:44.828Z"}
+{"level":"info","message":{"action":"Delete Category","body":null,"ip":"::1","query":null,"route":"DELETE /api/category/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:32:40.967Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T12:32:40.969Z"}
+{"level":"error","message":"Category not found: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:32:40.972Z"}
+{"level":"info","message":"DELETE /api/category/68ef8a400a909b8a64d66643 404 32 - 32.022 ms -","timestamp":"2025-10-15T12:32:40.973Z"}
+{"level":"info","message":{"action":"Delete Category","body":null,"ip":"::1","query":null,"route":"DELETE /api/category/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:32:43.523Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T12:32:43.523Z"}
+{"level":"error","message":"Category not found: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:32:43.524Z"}
+{"level":"info","message":"DELETE /api/category/68ef8a400a909b8a64d66643 404 32 - 5.820 ms -","timestamp":"2025-10-15T12:32:43.525Z"}
+{"level":"info","message":{"action":"Get Category By Id","body":null,"ip":"::1","query":null,"route":"GET /api/category/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:32:46.701Z","userId":"Guest"},"timestamp":"2025-10-15T12:32:46.701Z"}
+{"level":"error","message":"Category not found: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:32:46.704Z"}
+{"level":"info","message":"GET /api/category/68ef8a400a909b8a64d66643 404 32 - 2.918 ms -","timestamp":"2025-10-15T12:32:46.704Z"}
+{"level":"info","message":{"action":"Create Category","body":{"description":"Varity is of clothing","name":"Clothing-Line"},"ip":"::1","query":null,"route":"POST /api/category/add-cat","timestamp":"2025-10-15T12:33:29.979Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T12:33:29.979Z"}
+{"level":"info","message":"Category created: 68ef9499f5f849146fd7e66b","timestamp":"2025-10-15T12:33:29.999Z"}
+{"level":"info","message":"POST /api/category/add-cat 201 266 - 32.721 ms {\"name\":\"Clothing-Line\",\"description\":\"Varity is of clothing\"}","timestamp":"2025-10-15T12:33:29.999Z"}
+{"level":"info","message":"POST /api/category/add-cat 401 44 - 0.576 ms {\"name\":\"Ananya Boutique\",\"description\":\"boutique for fustion and traditions\",\"parent\":\"68ef9499f5f849146fd7e66b\"}","timestamp":"2025-10-15T12:42:12.619Z"}
+{"level":"info","message":{"action":"Create Category","body":{"description":"boutique for fustion and traditions","name":"Ananya Boutique","parent":"68ef9499f5f849146fd7e66b"},"ip":"::1","query":null,"route":"POST /api/category/add-cat","timestamp":"2025-10-15T12:42:18.121Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T12:42:18.121Z"}
+{"level":"info","message":"Category created: 68ef96aaf5f849146fd7e66e","timestamp":"2025-10-15T12:42:18.125Z"}
+{"level":"info","message":"POST /api/category/add-cat 201 306 - 12.496 ms {\"name\":\"Ananya Boutique\",\"description\":\"boutique for fustion and traditions\",\"parent\":\"68ef9499f5f849146fd7e66b\"}","timestamp":"2025-10-15T12:42:18.127Z"}
+{"level":"info","message":{"action":"Get Category By Id","body":null,"ip":"::1","query":null,"route":"GET /api/category/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:43:01.317Z","userId":"Guest"},"timestamp":"2025-10-15T12:43:01.317Z"}
+{"level":"error","message":"Category not found: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:43:01.321Z"}
+{"level":"info","message":"GET /api/category/68ef8a400a909b8a64d66643 404 32 - 4.005 ms -","timestamp":"2025-10-15T12:43:01.321Z"}
+{"level":"info","message":{"action":"Get Category By Id","body":null,"ip":"::1","query":null,"route":"GET /api/category/68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:43:02.535Z","userId":"Guest"},"timestamp":"2025-10-15T12:43:02.535Z"}
+{"level":"error","message":"Category not found: 68ef8a400a909b8a64d66643","timestamp":"2025-10-15T12:43:02.538Z"}
+{"level":"info","message":"GET /api/category/68ef8a400a909b8a64d66643 404 32 - 3.621 ms -","timestamp":"2025-10-15T12:43:02.539Z"}
+{"level":"info","message":{"action":"Get Category By Id","body":null,"ip":"::1","query":null,"route":"GET /api/category/68ef9499f5f849146fd7e66b","timestamp":"2025-10-15T12:43:30.191Z","userId":"Guest"},"timestamp":"2025-10-15T12:43:30.191Z"}
+{"level":"info","message":"Fetched category: 68ef9499f5f849146fd7e66b","timestamp":"2025-10-15T12:43:30.222Z"}
+{"level":"info","message":"GET /api/category/68ef9499f5f849146fd7e66b 200 591 - 31.579 ms -","timestamp":"2025-10-15T12:43:30.223Z"}
+{"level":"info","message":{"action":"Create Category","body":{"description":"Woman made clothing","name":"Jagradti","parent":"68ef9499f5f849146fd7e66b"},"ip":"::1","query":null,"route":"POST /api/category/add-cat","timestamp":"2025-10-15T12:54:59.807Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T12:54:59.807Z"}
+{"level":"info","message":"Category created: 68ef99a3f5f849146fd7e675","timestamp":"2025-10-15T12:54:59.814Z"}
+{"level":"info","message":"POST /api/category/add-cat 201 276 - 14.720 ms {\"name\":\"Jagradti\",\"description\":\"Woman made clothing\",\"parent\":\"68ef9499f5f849146fd7e66b\"}","timestamp":"2025-10-15T12:54:59.815Z"}
+{"level":"info","message":{"action":"Get Category By Id","body":null,"ip":"::1","query":null,"route":"GET /api/category/68ef9499f5f849146fd7e66b","timestamp":"2025-10-15T12:55:04.157Z","userId":"Guest"},"timestamp":"2025-10-15T12:55:04.157Z"}
+{"level":"info","message":"Fetched category: 68ef9499f5f849146fd7e66b","timestamp":"2025-10-15T12:55:04.164Z"}
+{"level":"info","message":"GET /api/category/68ef9499f5f849146fd7e66b 200 868 - 7.164 ms -","timestamp":"2025-10-15T12:55:04.164Z"}
+{"level":"info","message":{"action":"Create Category","body":{"description":"Morden way of clothing","name":"Storiaa","parent":"68ef9499f5f849146fd7e66b"},"ip":"::1","query":null,"route":"POST /api/category/add-cat","timestamp":"2025-10-15T13:04:33.296Z","userId":"68edf6bbe98d0380a029f8ac"},"timestamp":"2025-10-15T13:04:33.296Z"}
+{"level":"info","message":"Category created: 68ef9be1f5f849146fd7e67a","timestamp":"2025-10-15T13:04:33.321Z"}
+{"level":"info","message":"POST /api/category/add-cat 201 277 - 44.782 ms {\"name\":\"Storiaa\",\"description\":\"Morden way of clothing\",\"parent\":\"68ef9499f5f849146fd7e66b\"}","timestamp":"2025-10-15T13:04:33.322Z"}
+{"level":"info","message":{"action":"Get Category By Id","body":null,"ip":"::1","query":null,"route":"GET /api/category/68ef9499f5f849146fd7e66b","timestamp":"2025-10-15T13:07:20.648Z","userId":"Guest"},"timestamp":"2025-10-15T13:07:20.649Z"}
+{"level":"info","message":"Fetched category: 68ef9499f5f849146fd7e66b","timestamp":"2025-10-15T13:07:20.688Z"}
+{"level":"info","message":"GET /api/category/68ef9499f5f849146fd7e66b 200 1146 - 40.888 ms -","timestamp":"2025-10-15T13:07:20.689Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T13:08:57.283Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T13:08:58.429Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T13:08:59.742Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T13:09:02.620Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T13:09:07.327Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T13:09:10.274Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T13:09:16.786Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T13:09:37.018Z"}
+{"level":"info","message":{"action":"Get Category","body":null,"ip":"::1","query":null,"route":"GET /api/category/list","timestamp":"2025-10-15T13:10:40.322Z","userId":"Guest"},"timestamp":"2025-10-15T13:10:40.322Z"}
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":"10","maxPrice":"10000","minPrice":"0","order":"desc","page":"1","search":null,"sortBy":"date","subcategory":null},"route":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10","timestamp":"2025-10-15T13:10:40.335Z","userId":"Guest"},"timestamp":"2025-10-15T13:10:40.335Z"}
+{"level":"info","message":"Fetched 4 categories","timestamp":"2025-10-15T13:10:40.391Z"}
+{"level":"info","message":"GET /api/category/list 200 2067 - 73.658 ms -","timestamp":"2025-10-15T13:10:40.396Z"}
+{"level":"info","message":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10 304 - - 67.249 ms -","timestamp":"2025-10-15T13:10:40.401Z"}
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":"10","maxPrice":"10000","minPrice":"0","order":"desc","page":"1","search":null,"sortBy":"date","subcategory":null},"route":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10","timestamp":"2025-10-15T13:10:44.860Z","userId":"Guest"},"timestamp":"2025-10-15T13:10:44.860Z"}
+{"level":"info","message":{"action":"Get Category","body":null,"ip":"::1","query":null,"route":"GET /api/category/list","timestamp":"2025-10-15T13:10:44.863Z","userId":"Guest"},"timestamp":"2025-10-15T13:10:44.863Z"}
+{"level":"info","message":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10 304 - - 6.891 ms -","timestamp":"2025-10-15T13:10:44.867Z"}
+{"level":"info","message":"Fetched 4 categories","timestamp":"2025-10-15T13:10:44.869Z"}
+{"level":"info","message":"GET /api/category/list 304 - - 7.167 ms -","timestamp":"2025-10-15T13:10:44.870Z"}
+{"level":"info","message":{"action":"Get Category","body":null,"ip":"::1","query":null,"route":"GET /api/category/list","timestamp":"2025-10-15T13:10:45.020Z","userId":"Guest"},"timestamp":"2025-10-15T13:10:45.020Z"}
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":"10","maxPrice":"10000","minPrice":"0","order":"desc","page":"1","search":null,"sortBy":"date","subcategory":null},"route":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10","timestamp":"2025-10-15T13:10:45.023Z","userId":"Guest"},"timestamp":"2025-10-15T13:10:45.023Z"}
+{"level":"info","message":"Fetched 4 categories","timestamp":"2025-10-15T13:10:45.026Z"}
+{"level":"info","message":"GET /api/category/list 304 - - 6.184 ms -","timestamp":"2025-10-15T13:10:45.026Z"}
+{"level":"info","message":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10 304 - - 5.822 ms -","timestamp":"2025-10-15T13:10:45.029Z"}
+{"level":"info","message":{"action":"Get Category","body":null,"ip":"::1","query":null,"route":"GET /api/category/list","timestamp":"2025-10-15T13:10:45.237Z","userId":"Guest"},"timestamp":"2025-10-15T13:10:45.238Z"}
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":"10","maxPrice":"10000","minPrice":"0","order":"desc","page":"1","search":null,"sortBy":"date","subcategory":null},"route":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10","timestamp":"2025-10-15T13:10:45.240Z","userId":"Guest"},"timestamp":"2025-10-15T13:10:45.240Z"}
+{"level":"info","message":"Fetched 4 categories","timestamp":"2025-10-15T13:10:45.246Z"}
+{"level":"info","message":"GET /api/category/list 304 - - 9.981 ms -","timestamp":"2025-10-15T13:10:45.248Z"}
+{"level":"info","message":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10 304 - - 9.686 ms -","timestamp":"2025-10-15T13:10:45.249Z"}
+{"level":"info","message":"POST /api/category/list 404 157 - 2.906 ms {}","timestamp":"2025-10-15T13:11:58.529Z"}
+{"level":"info","message":{"action":"Get Category","body":null,"ip":"::1","query":null,"route":"GET /api/category/list","timestamp":"2025-10-15T13:12:04.281Z","userId":"Guest"},"timestamp":"2025-10-15T13:12:04.281Z"}
+{"level":"info","message":"Fetched 4 categories","timestamp":"2025-10-15T13:12:04.297Z"}
+{"level":"info","message":"GET /api/category/list 200 2067 - 16.942 ms -","timestamp":"2025-10-15T13:12:04.298Z"}
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":10,"maxPrice":null,"minPrice":null,"order":"desc","page":1,"search":null,"sortBy":"createdAt","subcategory":null},"route":"GET /api/product/list","timestamp":"2025-10-15T13:19:59.789Z","userId":"Guest"},"timestamp":"2025-10-15T13:19:59.790Z"}
+{"level":"info","message":{"action":"Get Category","body":null,"ip":"::1","query":null,"route":"GET /api/category/list","timestamp":"2025-10-15T13:19:59.820Z","userId":"Guest"},"timestamp":"2025-10-15T13:19:59.820Z"}
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":"10","maxPrice":"10000","minPrice":"0","order":"desc","page":"1","search":null,"sortBy":"date","subcategory":null},"route":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10","timestamp":"2025-10-15T13:19:59.823Z","userId":"Guest"},"timestamp":"2025-10-15T13:19:59.823Z"}
+{"level":"info","message":"Fetched 4 categories","timestamp":"2025-10-15T13:19:59.840Z"}
+{"level":"info","message":"GET /api/category/list 304 - - 20.614 ms -","timestamp":"2025-10-15T13:19:59.841Z"}
+{"level":"info","message":"GET /api/product/list 304 - - 114.343 ms -","timestamp":"2025-10-15T13:19:59.904Z"}
+{"level":"info","message":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10 304 - - 82.461 ms -","timestamp":"2025-10-15T13:19:59.905Z"}
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":10,"maxPrice":null,"minPrice":null,"order":"desc","page":1,"search":null,"sortBy":"createdAt","subcategory":null},"route":"GET /api/product/list","timestamp":"2025-10-15T13:54:39.327Z","userId":"Guest"},"timestamp":"2025-10-15T13:54:39.337Z"}
+{"level":"info","message":{"action":"Get Category","body":null,"ip":"::1","query":null,"route":"GET /api/category/list","timestamp":"2025-10-15T13:54:39.350Z","userId":"Guest"},"timestamp":"2025-10-15T13:54:39.350Z"}
+{"level":"info","message":{"action":"List Products","body":null,"ip":"::1","query":{"brand":null,"category":null,"limit":"10","maxPrice":"10000","minPrice":"0","order":"desc","page":"1","search":null,"sortBy":"date","subcategory":null},"route":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10","timestamp":"2025-10-15T13:54:39.351Z","userId":"Guest"},"timestamp":"2025-10-15T13:54:39.352Z"}
+{"level":"info","message":"Fetched 4 categories","timestamp":"2025-10-15T13:54:39.379Z"}
+{"level":"info","message":"GET /api/category/list 304 - - 30.265 ms -","timestamp":"2025-10-15T13:54:39.381Z"}
+{"level":"info","message":"GET /api/product/list 304 - - 89.362 ms -","timestamp":"2025-10-15T13:54:39.416Z"}
+{"level":"info","message":"GET /api/product/list?search=&category=&subCategory=&brand=&minPrice=0&maxPrice=10000&sortBy=date&order=desc&page=1&limit=10 304 - - 64.835 ms -","timestamp":"2025-10-15T13:54:39.416Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T13:55:51.183Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T13:58:13.590Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T14:13:20.527Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T14:13:32.239Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T14:14:48.832Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T14:15:31.489Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T14:15:43.208Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T14:15:49.056Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-15T14:15:52.687Z"}

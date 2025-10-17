@@ -1,0 +1,10 @@
+{"level":"error","message":"Admin Login Error: generateToken is not defined","timestamp":"2025-10-13T05:57:11.021Z"}
+{"level":"error","message":"Auth Error: secret or public key must be provided","timestamp":"2025-10-13T07:35:57.369Z"}
+{"level":"error","message":"Auth Error: secret or public key must be provided","timestamp":"2025-10-13T07:36:20.466Z"}
+{"level":"error","message":"Auth Error: secret or public key must be provided","timestamp":"2025-10-13T07:37:00.916Z"}
+{"level":"error","message":"Auth Error: secret or public key must be provided","timestamp":"2025-10-13T07:42:51.957Z"}
+{"level":"error","message":"Auth Error: secret or public key must be provided","timestamp":"2025-10-13T07:45:06.192Z"}
+{"level":"error","message":"Create Admin Error: User validation failed: phone: Phone number must be 10 digits","timestamp":"2025-10-13T07:47:09.051Z"}
+{"level":"error","message":"Create Admin Error: sendTemplateEmail is not defined","timestamp":"2025-10-13T07:47:34.452Z"}
+{"level":"error","message":"Create Admin Error: User validation failed: phone: Phone number must be 10 digits","timestamp":"2025-10-13T07:54:40.210Z"}
+{"level":"error","message":"Create Admin Error: sendTemplateEmail is not defined","timestamp":"2025-10-13T07:57:07.064Z"}

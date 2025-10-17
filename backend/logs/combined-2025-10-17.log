@@ -1,0 +1,204 @@
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T05:26:55.797Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T05:59:57.523Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T05:59:59.533Z"}
+{"level":"info","message":{"action":"Login Admin","body":{"email":"admin123@gmail.in","password":"admin2006"},"ip":"::1","query":null,"route":"POST /api/admin/login","timestamp":"2025-10-17T06:01:12.124Z","userId":"Guest"},"timestamp":"2025-10-17T06:01:12.126Z"}
+{"level":"info","message":"Admin logged in: admin123@gmail.in","timestamp":"2025-10-17T06:01:12.232Z"}
+{"level":"info","message":"POST /api/admin/login 200 218 - 111.063 ms {\"email\":\"admin123@gmail.in\",\"password\":\"***\"}","timestamp":"2025-10-17T06:01:12.234Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:13:43.626Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:15:57.402Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:26:19.747Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:33:38.161Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:44:08.435Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:58:18.239Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:59:06.617Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:59:09.246Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:59:11.622Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:59:13.563Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:59:16.636Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:59:20.303Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:59:24.921Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:59:29.033Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T06:59:32.122Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:00:17.670Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:00:20.443Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:00:25.087Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:00:31.777Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:00:54.240Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:00:59.476Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:01:03.103Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:01:08.954Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:01:14.359Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:01:15.379Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:01:19.081Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:01:23.567Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:01:27.686Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:01:32.377Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:01:36.587Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:01:41.021Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:02:06.017Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:02:08.635Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:02:21.723Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:02:24.038Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:02:25.127Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:02:31.091Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:02:33.604Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:02:40.425Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:02:49.304Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:02:50.889Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:03.329Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:04.489Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:06.052Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:07.728Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:10.027Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:13.247Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:14.973Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:21.955Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:32.984Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:42.098Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:43.312Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:44.337Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:46.555Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:48.656Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:53.031Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:55.131Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:03:56.566Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:04:02.319Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:04:03.740Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:04:06.289Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:05:12.424Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:05:13.166Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:05:15.387Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:05:17.989Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:05:20.453Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:05:24.264Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:05:27.063Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:05:33.707Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:05:36.243Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:05:39.532Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:05:40.703Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:05:41.843Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:05:57.898Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:01.238Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:03.775Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:06.100Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:07.573Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:08.745Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:10.187Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:15.523Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:16.821Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:19.232Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:21.778Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:24.566Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:26.555Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:31.054Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:32.957Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:34.045Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:38.019Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:42.672Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:44.824Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:49.614Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:52.817Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:55.057Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:57.258Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:06:58.341Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:08:04.553Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T07:57:23.492Z"}
+{"level":"info","message":{"action":"Add as Guest","body":{"products":[{"productId":"68f0a4503b6627db174e1d5e","quantity":2,"variant":{"size":"M"}}]},"ip":"::1","query":null,"route":"POST /api/cart/add-guest","timestamp":"2025-10-17T07:57:27.420Z","userId":"Guest"},"timestamp":"2025-10-17T07:57:27.420Z"}
+{"level":"error","message":"Add to cart failed | user: undefined | error: Either userId or sessionId must be provided","timestamp":"2025-10-17T07:57:27.421Z"}
+{"level":"info","message":"POST /api/cart/add-guest 500 57 - 3.014 ms {\"products\":[{\"productId\":\"68f0a4503b6627db174e1d5e\",\"quantity\":2,\"variant\":{\"size\":\"M\"}}]}","timestamp":"2025-10-17T07:57:27.423Z"}
+{"level":"info","message":{"action":"Add as Guest","body":{"products":[{"productId":"68f0a4503b6627db174e1d5e","quantity":2,"variant":{"size":"M"}}]},"ip":"::1","query":null,"route":"POST /api/cart/add-guest","timestamp":"2025-10-17T07:57:58.800Z","userId":"Guest"},"timestamp":"2025-10-17T07:57:58.800Z"}
+{"level":"error","message":"Add to cart failed | user: undefined | error: Either userId or sessionId must be provided","timestamp":"2025-10-17T07:57:58.801Z"}
+{"level":"info","message":"POST /api/cart/add-guest 500 57 - 3.583 ms {\"products\":[{\"productId\":\"68f0a4503b6627db174e1d5e\",\"quantity\":2,\"variant\":{\"size\":\"M\"}}]}","timestamp":"2025-10-17T07:57:58.803Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:01:48.190Z"}
+{"level":"info","message":{"action":"Add as Guest","body":{"products":[{"productId":"68f0a4503b6627db174e1d5e","quantity":2,"variant":{"size":"M"}}]},"ip":"::1","query":null,"route":"POST /api/cart/add-guest","timestamp":"2025-10-17T08:01:54.786Z","userId":"Guest"},"timestamp":"2025-10-17T08:01:54.787Z"}
+{"level":"error","message":"Add to cart failed | user: undefined | error: Either userId or sessionId must be provided","timestamp":"2025-10-17T08:01:54.787Z"}
+{"level":"info","message":"POST /api/cart/add-guest 500 57 - 2.163 ms {\"products\":[{\"productId\":\"68f0a4503b6627db174e1d5e\",\"quantity\":2,\"variant\":{\"size\":\"M\"}}]}","timestamp":"2025-10-17T08:01:54.789Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:04:26.677Z"}
+{"level":"info","message":{"action":"Add as Guest","body":{"products":[{"productId":"68f0a4503b6627db174e1d5e","quantity":2,"variant":{"size":"M"}}]},"ip":"::1","query":null,"route":"POST /api/cart/add-guest","timestamp":"2025-10-17T08:04:31.954Z","userId":"Guest"},"timestamp":"2025-10-17T08:04:31.954Z"}
+{"level":"info","message":"New cart created | user: 70c0fe29-c0bc-42d4-98db-4126968f365f","timestamp":"2025-10-17T08:04:31.986Z"}
+{"level":"info","message":"Item added to cart | user: 70c0fe29-c0bc-42d4-98db-4126968f365f | product: 68f0a4503b6627db174e1d5e | quantity: 2","timestamp":"2025-10-17T08:04:31.993Z"}
+{"level":"info","message":"✅ Cart updated | user: 70c0fe29-c0bc-42d4-98db-4126968f365f | Items: 2, Total: ₹1398, [(Stylish T-Shirt x2 ₹899)]","timestamp":"2025-10-17T08:04:32.005Z"}
+{"level":"info","message":"POST /api/cart/add-guest 200 623 - 53.098 ms {\"products\":[{\"productId\":\"68f0a4503b6627db174e1d5e\",\"quantity\":2,\"variant\":{\"size\":\"M\"}}]}","timestamp":"2025-10-17T08:04:32.008Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:06:36.019Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:06:40.088Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:06:43.991Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:31:09.961Z"}
+{"level":"info","message":{"action":"REGISTER","body":{"email":"ananya@gmail.com","name":"Anaya","password":"Ananya@123"},"ip":"::1","query":null,"route":"POST /api/users/register","timestamp":"2025-10-17T08:32:49.396Z","userId":"Guest"},"timestamp":"2025-10-17T08:32:49.396Z"}
+{"level":"info","message":"User registered:ananya@gmail.com","timestamp":"2025-10-17T08:32:49.526Z"}
+{"level":"info","message":"POST /api/users/register 201 71 - 131.492 ms {\"name\":\"Anaya\",\"email\":\"ananya@gmail.com\",\"password\":\"***\"}","timestamp":"2025-10-17T08:32:49.527Z"}
+{"level":"info","message":{"action":"LOGIN","body":{"email":"ananya@gmail.com","password":"Ananya@123"},"ip":"::1","query":null,"route":"POST /api/users/login","timestamp":"2025-10-17T08:34:46.866Z","userId":"Guest"},"timestamp":"2025-10-17T08:34:46.866Z"}
+{"level":"info","message":"POST /api/users/login 403 32 - 20.483 ms {\"email\":\"ananya@gmail.com\",\"password\":\"***\"}","timestamp":"2025-10-17T08:34:46.887Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:36:28.829Z"}
+{"level":"info","message":{"action":"REGISTER","body":{"email":"ananya@gmail.com","name":"Anaya","password":"Ananya@123"},"ip":"::1","query":null,"route":"POST /api/users/register","timestamp":"2025-10-17T08:36:41.274Z","userId":"Guest"},"timestamp":"2025-10-17T08:36:41.275Z"}
+{"level":"info","message":"User registered:ananya@gmail.com","timestamp":"2025-10-17T08:36:41.369Z"}
+{"level":"info","message":"POST /api/users/register 201 158 - 95.614 ms {\"name\":\"Anaya\",\"email\":\"ananya@gmail.com\",\"password\":\"***\"}","timestamp":"2025-10-17T08:36:41.370Z"}
+{"level":"info","message":"POST /api/users//verify/b4c4ea9ac42e78b6f2630dd098c71303c42847e516b5bd8e544b31683071ae71 404 222 - 3.366 ms {}","timestamp":"2025-10-17T08:36:52.927Z"}
+{"level":"info","message":"GET /api/users//verify/b4c4ea9ac42e78b6f2630dd098c71303c42847e516b5bd8e544b31683071ae71 404 221 - 0.930 ms -","timestamp":"2025-10-17T08:37:09.416Z"}
+{"level":"info","message":"GET /api/users//verify/b4c4ea9ac42e78b6f2630dd098c71303c42847e516b5bd8e544b31683071ae71 404 221 - 0.415 ms -","timestamp":"2025-10-17T08:37:13.882Z"}
+{"level":"info","message":{"action":"EMAIL-VERIFICATION","body":null,"ip":"::1","query":null,"route":"GET /api/users/verify/b4c4ea9ac42e78b6f2630dd098c71303c42847e516b5bd8e544b31683071ae71","timestamp":"2025-10-17T08:37:22.916Z","userId":"Guest"},"timestamp":"2025-10-17T08:37:22.916Z"}
+{"level":"error","message":"Verify User Error: crypto.createHash is not a function","timestamp":"2025-10-17T08:37:22.917Z"}
+{"level":"info","message":"GET /api/users/verify/b4c4ea9ac42e78b6f2630dd098c71303c42847e516b5bd8e544b31683071ae71 500 65 - 2.575 ms -","timestamp":"2025-10-17T08:37:22.918Z"}
+{"level":"info","message":{"action":"EMAIL-VERIFICATION","body":null,"ip":"::1","query":null,"route":"GET /api/users/verify/b4c4ea9ac42e78b6f2630dd098c71303c42847e516b5bd8e544b31683071ae71","timestamp":"2025-10-17T08:41:36.758Z","userId":"Guest"},"timestamp":"2025-10-17T08:41:36.758Z"}
+{"level":"error","message":"Verify User Error: crypto.createHash is not a function","timestamp":"2025-10-17T08:41:36.760Z"}
+{"level":"info","message":"GET /api/users/verify/b4c4ea9ac42e78b6f2630dd098c71303c42847e516b5bd8e544b31683071ae71 500 65 - 2.767 ms -","timestamp":"2025-10-17T08:41:36.761Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:42:37.598Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:42:38.539Z"}
+{"level":"info","message":{"action":"EMAIL-VERIFICATION","body":null,"ip":"::1","query":null,"route":"GET /api/users/verify/b4c4ea9ac42e78b6f2630dd098c71303c42847e516b5bd8e544b31683071ae71","timestamp":"2025-10-17T08:42:43.957Z","userId":"Guest"},"timestamp":"2025-10-17T08:42:43.957Z"}
+{"level":"info","message":"User verified: ananya@gmail.com","timestamp":"2025-10-17T08:42:43.982Z"}
+{"level":"info","message":"GET /api/users/verify/b4c4ea9ac42e78b6f2630dd098c71303c42847e516b5bd8e544b31683071ae71 200 56 - 27.076 ms -","timestamp":"2025-10-17T08:42:43.984Z"}
+{"level":"info","message":{"action":"LOGIN","body":{"email":"ananya@gmail.com","password":"Ananya@123"},"ip":"::1","query":null,"route":"POST /api/users/login","timestamp":"2025-10-17T08:42:48.470Z","userId":"Guest"},"timestamp":"2025-10-17T08:42:48.470Z"}
+{"level":"error","message":"Login User Error: generateToken is not defined","timestamp":"2025-10-17T08:42:48.561Z"}
+{"level":"info","message":"POST /api/users/login 500 42 - 92.099 ms {\"email\":\"ananya@gmail.com\",\"password\":\"***\"}","timestamp":"2025-10-17T08:42:48.562Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:43:33.698Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:43:35.024Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:43:42.484Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:43:45.291Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:43:48.283Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:43:53.998Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:43:56.059Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:43:58.793Z"}
+{"level":"info","message":{"action":"LOGIN","body":{"email":"ananya@gmail.com","password":"Ananya@123"},"ip":"::1","query":null,"route":"POST /api/users/login","timestamp":"2025-10-17T08:44:01.723Z","userId":"Guest"},"timestamp":"2025-10-17T08:44:01.723Z"}
+{"level":"info","message":"User logged in: ananya@gmail.com","timestamp":"2025-10-17T08:44:01.815Z"}
+{"level":"info","message":"POST /api/users/login 200 216 - 94.012 ms {\"email\":\"ananya@gmail.com\",\"password\":\"***\"}","timestamp":"2025-10-17T08:44:01.817Z"}
+{"level":"info","message":{"action":"Add To Cart","body":{"products":[{"productId":"68f0a4503b6627db174e1d5e","quantity":2,"variant":{"size":"M"}}],"userId":"68f200195133838c6838b911"},"ip":"::1","query":null,"route":"POST /api/cart/add","timestamp":"2025-10-17T08:46:00.717Z","userId":"68f200195133838c6838b911"},"timestamp":"2025-10-17T08:46:00.717Z"}
+{"level":"error","message":"Add to cart failed | user: undefined | error: Either userId or sessionId must be provided","timestamp":"2025-10-17T08:46:00.718Z"}
+{"level":"info","message":"POST /api/cart/add 500 57 - 14.410 ms {\"userId\":\"68f200195133838c6838b911\",\"products\":[{\"productId\":\"68f0a4503b6627db174e1d5e\",\"quantity\":2,\"variant\":{\"size\":\"M\"}}]}","timestamp":"2025-10-17T08:46:00.719Z"}
+{"level":"info","message":{"action":"Add To Cart","body":{"products":[{"productId":"68f0a4503b6627db174e1d5e","quantity":2,"variant":{"size":"M"}}]},"ip":"::1","query":null,"route":"POST /api/cart/add","timestamp":"2025-10-17T08:47:04.205Z","userId":"68f200195133838c6838b911"},"timestamp":"2025-10-17T08:47:04.205Z"}
+{"level":"error","message":"Add to cart failed | user: undefined | error: Either userId or sessionId must be provided","timestamp":"2025-10-17T08:47:04.206Z"}
+{"level":"info","message":"POST /api/cart/add 500 57 - 9.672 ms {\"products\":[{\"productId\":\"68f0a4503b6627db174e1d5e\",\"quantity\":2,\"variant\":{\"size\":\"M\"}}]}","timestamp":"2025-10-17T08:47:04.208Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:49:49.548Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:50:11.610Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:50:18.916Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T08:50:33.061Z"}
+{"level":"info","message":{"action":"Add To Cart","body":{"products":[{"productId":"68f0a4503b6627db174e1d5e","quantity":2,"variant":{"size":"M"}}],"userId":"68f200195133838c6838b911"},"ip":"::1","query":null,"route":"POST /api/cart/add","timestamp":"2025-10-17T08:51:04.089Z","userId":"68f200195133838c6838b911"},"timestamp":"2025-10-17T08:51:04.089Z"}
+{"level":"info","message":"New cart created | user: {\n  _id: new ObjectId('68f200195133838c6838b911'),\n  name: 'Anaya',\n  email: 'ananya@gmail.com',\n  role: 'user',\n  isVerified: true,\n  createdAt: 2025-10-17T08:36:41.279Z,\n  updatedAt: 2025-10-17T08:42:43.974Z,\n  __v: 0\n}","timestamp":"2025-10-17T08:51:04.100Z"}
+{"level":"info","message":"Item added to cart | user: {\n  _id: new ObjectId('68f200195133838c6838b911'),\n  name: 'Anaya',\n  email: 'ananya@gmail.com',\n  role: 'user',\n  isVerified: true,\n  createdAt: 2025-10-17T08:36:41.279Z,\n  updatedAt: 2025-10-17T08:42:43.974Z,\n  __v: 0\n} | product: 68f0a4503b6627db174e1d5e | quantity: 2","timestamp":"2025-10-17T08:51:04.106Z"}
+{"level":"info","message":"✅ Cart updated | user: {\n  _id: new ObjectId('68f200195133838c6838b911'),\n  name: 'Anaya',\n  email: 'ananya@gmail.com',\n  role: 'user',\n  isVerified: true,\n  createdAt: 2025-10-17T08:36:41.279Z,\n  updatedAt: 2025-10-17T08:42:43.974Z,\n  __v: 0\n} | Items: 2, Total: ₹1398, [(Stylish T-Shirt x2 ₹899)]","timestamp":"2025-10-17T08:51:04.117Z"}
+{"level":"info","message":"POST /api/cart/add 200 779 - 41.083 ms {\"userId\":\"68f200195133838c6838b911\",\"products\":[{\"productId\":\"68f0a4503b6627db174e1d5e\",\"quantity\":2,\"variant\":{\"size\":\"M\"}}]}","timestamp":"2025-10-17T08:51:04.119Z"}
+{"level":"info","message":"POST /api/cart/update 404 155 - 9.075 ms {\"sessionId\":\"70c0fe29-c0bc-42d4-98db-4126968f365f\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T09:14:26.689Z"}
+{"level":"info","message":"PUT /api/cart/update 401 44 - 6.206 ms {\"sessionId\":\"70c0fe29-c0bc-42d4-98db-4126968f365f\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T09:14:45.104Z"}
+{"level":"info","message":"PUT /api/cart/update 401 44 - 0.741 ms {\"sessionId\":\"70c0fe29-c0bc-42d4-98db-4126968f365f\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T09:15:52.140Z"}
+{"level":"info","message":"PUT /api/cart/update 401 44 - 0.135 ms {\"sessionId\":\"70c0fe29-c0bc-42d4-98db-4126968f365f\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T09:15:53.240Z"}
+{"level":"info","message":"PUT /api/cart/update 401 44 - 3.964 ms {\"sessionId\":\"70c0fe29-c0bc-42d4-98db-4126968f365f\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T09:56:30.919Z"}
+{"level":"info","message":"PUT /api/cart/update 401 44 - 0.866 ms {\"sessionId\":\"70c0fe29-c0bc-42d4-98db-4126968f365f\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T09:56:32.620Z"}
+{"level":"info","message":"PUT /api/cart/update 401 44 - 0.354 ms {\"sessionId\":\"70c0fe29-c0bc-42d4-98db-4126968f365f\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T09:56:33.059Z"}
+{"level":"info","message":"PUT /api/cart/update 401 44 - 0.609 ms {\"sessionId\":\"70c0fe29-c0bc-42d4-98db-4126968f365f\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T09:56:33.405Z"}
+{"level":"info","message":"PUT /api/cart/update 401 44 - 0.510 ms {\"sessionId\":\"70c0fe29-c0bc-42d4-98db-4126968f365f\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T09:56:33.749Z"}
+{"level":"info","message":"PUT /api/cart/update 401 44 - 0.941 ms {\"productId\":\"68f0a4503b6627db174e1d5e\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T09:58:09.247Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T10:01:24.728Z"}
+{"level":"info","message":"PUT /api/cart/update 401 44 - 2.906 ms {\"productId\":\"68f0a4503b6627db174e1d5e\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T10:01:41.696Z"}
+{"level":"info","message":"PUT /api/cart/update 401 44 - 1.287 ms {\"productId\":\"68f0a4503b6627db174e1d5e\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T10:01:47.165Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T10:03:00.481Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T10:03:08.899Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T10:03:57.514Z"}
+{"level":"info","message":{"action":"Update Cart","body":{"productId":"68f0a4503b6627db174e1d5e","products":[{"quantity":3}]},"ip":"::1","query":null,"route":"PUT /api/cart/update","timestamp":"2025-10-17T10:04:00.113Z","userId":"Guest"},"timestamp":"2025-10-17T10:04:00.113Z"}
+{"level":"info","message":"PUT /api/cart/update 404 36 - 15.847 ms {\"productId\":\"68f0a4503b6627db174e1d5e\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T10:04:00.129Z"}
+{"level":"info","message":{"action":"Update Cart","body":{"productId":"68f0a4503b6627db174e1d5e","products":[{"quantity":3}]},"ip":"::1","query":null,"route":"PUT /api/cart/update","timestamp":"2025-10-17T10:04:54.111Z","userId":"Guest"},"timestamp":"2025-10-17T10:04:54.112Z"}
+{"level":"info","message":"PUT /api/cart/update 404 36 - 5.880 ms {\"productId\":\"68f0a4503b6627db174e1d5e\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T10:04:54.117Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T10:05:34.779Z"}
+{"level":"info","message":{"action":"Update Cart","body":{"productId":"68f0a4503b6627db174e1d5e","products":[{"quantity":3}]},"ip":"::1","query":null,"route":"PUT /api/cart/update","timestamp":"2025-10-17T10:05:38.192Z","userId":"Guest"},"timestamp":"2025-10-17T10:05:38.193Z"}
+{"level":"info","message":"PUT /api/cart/update 404 36 - 13.627 ms {\"productId\":\"68f0a4503b6627db174e1d5e\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T10:05:38.206Z"}
+{"level":"info","message":{"action":"Update Cart","body":{"productId":"68f0a4503b6627db174e1d5e","products":[{"quantity":3}]},"ip":"::1","query":null,"route":"PUT /api/cart/update","timestamp":"2025-10-17T10:05:39.476Z","userId":"Guest"},"timestamp":"2025-10-17T10:05:39.476Z"}
+{"level":"info","message":"PUT /api/cart/update 404 36 - 5.187 ms {\"productId\":\"68f0a4503b6627db174e1d5e\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T10:05:39.480Z"}
+{"level":"info","message":"🚀 Server running on http://localhost:4000","timestamp":"2025-10-17T10:06:00.405Z"}
+{"level":"info","message":"PUT /api/cart/update 401 44 - 1.633 ms {\"productId\":\"68f0a4503b6627db174e1d5e\",\"products\":[{\"quantity\":3}]}","timestamp":"2025-10-17T10:06:03.237Z"}

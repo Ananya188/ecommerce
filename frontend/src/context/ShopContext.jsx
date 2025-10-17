@@ -1,7 +1,7 @@
 import { createContext, useEffect, useState } from "react";
 
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 
@@ -9,7 +9,7 @@ export const ShopContext = createContext();
 
 const ShopContextProvider = (props) =>{
 
-    const currency = '$';
+    const currency = '₹';
     const delivery_fee = 10;
     const backendUrl = import.meta.env.VITE_BACKEND_URL
     const [search,setSearch] = useState('');
@@ -18,6 +18,7 @@ const ShopContextProvider = (props) =>{
     const [products,setProducts] = useState([])
     const [token,setToken] = useState('')
     const navigate = useNavigate()
+    const location = useLocation();
 
     const addToCart = async (itemId,size) =>{
 
@@ -151,7 +152,7 @@ const ShopContextProvider = (props) =>{
             search,setSearch,showSearch,setShowSearch,
             cartItems,addToCart,setCartItems,getCartCount,updateQuantity,
             getCartAmount,navigate,backendUrl
-            ,setToken,token
+            ,setToken,token,location
     }
     return (
         <ShopContext.Provider value={value}>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Email Verification</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f7f7f7; color: #333; }
+    .container { max-width: 600px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; }
+    a.button { display: inline-block; padding: 10px 20px; background: #2196F3; color: #fff; text-decoration: none; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Hello {{name}},</h2>
+    <p>Thank you for registering! Please verify your email by clicking the button below:</p>
+    <p><a href="{{verificationLink}}" class="button">Verify Email</a></p>
+    <p>If you did not register, please ignore this email.</p>
+  </div>
+</body>
+</html>

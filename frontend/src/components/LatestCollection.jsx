@@ -17,7 +17,7 @@ const LatestCollection = () => {
         <div className='text-center py-8 text-3xl'>
             <Title text1={'LATEST'} text2={'COLLECTION'} />
             <p className='w-3/4 m-auto text-xs sm:text-sm md:text-base text-gray-600'>
-            In entertainment, a tagline is a short text which serves to clarify a thought for, or is designed with a form of, dramatic effect. 
+           Discover fresh arrivals for every part of your life, from daily essentials to the latest fashion trends.
             </p>
         </div>
 

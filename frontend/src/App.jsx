@@ -13,10 +13,13 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import SeachBar from './components/SeachBar'
 import { ToastContainer, toast } from 'react-toastify';
+import ComingSoon from './pages/ComingSoon'
+import FAQ from './pages/FAQ'
+import Profile from './pages/Profile'
 
 const App = () => {
   return (
-    <div className='bg-[url(assets/backcover.png)] px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]'>
+    <div className='px-4 sm:px-[5vw] md:px-[3vw] '>
       <ToastContainer />
       <Navbar />
       <SeachBar />
@@ -30,6 +33,9 @@ const App = () => {
           <Route path='/login' element={<Login/>}/>
           <Route path='/place-order' element={<Placeorder/>}/>
           <Route path='/orders' element={<Orders/>}/>
+          <Route path='/coming-soon' element={<ComingSoon/>} />
+          <Route path='/faq' element={<FAQ />}/>
+          <Route path='/profile' element={<Profile/>}/>
       </Routes>
       <Footer />
     </div>

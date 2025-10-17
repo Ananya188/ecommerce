@@ -1,0 +1,55 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "logs/.fd52ff095e406eb06053f426fb019cbfffa19c3b-audit.json",
+    "files": [
+        {
+            "date": 1759740672374,
+            "name": "logs/combined-2025-10-06.log",
+            "hash": "4ac006645c5460880fb9398d1084e93a0a31889137afcf6a9e801b2978a7651d"
+        },
+        {
+            "date": 1759809305890,
+            "name": "logs/combined-2025-10-07.log",
+            "hash": "f6c3f82c0634efb5f06a38ef3aba2074dd9efcc7d4b426e4ddeac17481e18b45"
+        },
+        {
+            "date": 1760166255528,
+            "name": "logs/combined-2025-10-11.log",
+            "hash": "f45bf29464e1e60c36eabb96077eacbdf840184fc9585e9edd8d296d94c294cd"
+        },
+        {
+            "date": 1760333355855,
+            "name": "logs/combined-2025-10-13.log",
+            "hash": "c7b3d8b778103e87241ee0fc89383b0a2537f89d56e3794f8b372c38175189a3"
+        },
+        {
+            "date": 1760421541056,
+            "name": "logs/combined-2025-10-14.log",
+            "hash": "fe695bc8f706222577437c8c06673496f29c1b0420ed6e1b305e0b8a32a57e4c"
+        },
+        {
+            "date": 1760431416457,
+            "name": "logs/combined-2025-10-14.log.1",
+            "hash": "94abb662a2fadcfe2edd372e9b31991612c9902552b6ff88bbd73b305825fa85"
+        },
+        {
+            "date": 1760503471579,
+            "name": "logs/combined-2025-10-15.log",
+            "hash": "882787aa9e74596e38109724c4ae8f2fe8882064b1f99695bb1f44415819b578"
+        },
+        {
+            "date": 1760590732183,
+            "name": "logs/combined-2025-10-16.log",
+            "hash": "358692daf9c536e9685a70cb928989233b43082dd5af67e36c984b26c3712cc1"
+        },
+        {
+            "date": 1760678815683,
+            "name": "logs/combined-2025-10-17.log",
+            "hash": "20f80d37e1e0e63c97a282122a265636d4c4d3d5633a9ea91521b60af13cdd6c"
+        }
+    ],
+    "hashType": "sha256"
+}

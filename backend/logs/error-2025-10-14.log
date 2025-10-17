@@ -1,0 +1,10 @@
+{"level":"error","message":"Error updating user: Cast to Boolean failed for value \"on\" (type string) at path \"isVerified\" because of \"CastError\"","timestamp":"2025-10-14T06:56:39.166Z"}
+{"level":"error","message":"Error updating user: Cast to Boolean failed for value \"on\" (type string) at path \"isVerified\" because of \"CastError\"","timestamp":"2025-10-14T06:56:42.740Z"}
+{"level":"error","message":"Error updating user: Cast to Boolean failed for value \"on\" (type string) at path \"isVerified\" because of \"CastError\"","timestamp":"2025-10-14T06:56:47.523Z"}
+{"level":"error","message":"Error updating user: Cast to Boolean failed for value \"on\" (type string) at path \"isVerified\" because of \"CastError\"","timestamp":"2025-10-14T07:00:44.592Z"}
+{"level":"error","message":"Create Admin Error: sendTemplateEmail is not defined","timestamp":"2025-10-14T07:04:27.977Z"}
+{"level":"error","message":"Create Admin Error: User validation failed: phone: Phone number must be 10 digits","timestamp":"2025-10-14T07:05:57.606Z"}
+{"level":"error","message":"Create Admin Error: sendTemplateEmail is not defined","timestamp":"2025-10-14T07:06:39.375Z"}
+{"level":"error","message":"Create Admin Error: sendTemplateEmail is not defined","timestamp":"2025-10-14T07:07:39.410Z"}
+{"level":"error","message":"Auth Error: jwt must be provided","timestamp":"2025-10-14T07:09:10.828Z"}
+{"level":"error","message":"Auth Error: jwt must be provided","timestamp":"2025-10-14T07:13:38.256Z"}

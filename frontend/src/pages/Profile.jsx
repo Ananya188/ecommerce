@@ -7,8 +7,7 @@ const Profile = () => {
   const { backendUrl, token } = useContext(ShopContext);
 
   const [user, setUser] = useState({
-    firstname: "",
-    lastname: "",
+    name:"",
     email: "",
     phone: "",
     street: "",
@@ -26,8 +25,8 @@ const Profile = () => {
   const loadUserData = async () => {
     try {
       if (!token) return;
-      const response = await axios.get(`${backendUrl}/api/user/profile`, {
-        headers: { token },
+      const response = await axios.get(`${backendUrl}/api/users/me`, {
+        headers: { Authorization: `Bearer ${token}` },
       });
       if (response.data.success) {
         setUser(response.data.user);
@@ -100,19 +99,11 @@ const Profile = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <input
                   type="text"
-                  name="firstname"
-                  value={form.firstname || ""}
+                  name="name"
+                  value={form.name || ""}
                   onChange={handleChange}
                   className="border rounded-lg px-3 py-2"
-                  placeholder="First Name"
-                />
-                <input
-                  type="text"
-                  name="lastname"
-                  value={form.lastname || ""}
-                  onChange={handleChange}
-                  className="border rounded-lg px-3 py-2"
-                  placeholder="Last Name"
+                  placeholder="Name"
                 />
                 <input
                   type="email"
@@ -214,8 +205,7 @@ const Profile = () => {
               <h3 className="text-lg font-semibold text-gray-700 mb-2">
                 Basic Info
               </h3>
-              <p><span className="font-semibold">First Name:</span> {user.firstname}</p>
-              <p><span className="font-semibold">Last Name:</span> {user.lastname}</p>
+              <p><span className="font-semibold">Name:</span> {user.name}</p>
               <p><span className="font-semibold">Email:</span> {user.email}</p>
               <p><span className="font-semibold">Phone:</span> {user.phone}</p>
             </div>

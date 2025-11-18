@@ -26,8 +26,8 @@ const Sidebar = ({ userRole }) => {
     },
     { name: "Orders", icon: LayoutDashboard, to: "/orders" },
     { name: "Customer", icon: ScanFace, to: "/customer" },
-    { name: "Inventory", icon: MarsStrokeIcon, to: "/inventory" },
     { name: "Shipping", icon: ShipIcon, to: "/shipping" },
+    { name: "Category", icon: MarsStrokeIcon, to:"/category"},
     { name: "Marketing & Promotions", icon: Newspaper, to: "/marketing" },
     { name: "Review", icon: HeartPlus, to: "/review" },
     // SuperAdmin-only menu

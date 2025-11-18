@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import ReactPaginate from "react-paginate";
 import { backendUrl } from "../App";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 const List = () => {
   const [products, setProducts] = useState([]);
@@ -14,55 +16,54 @@ const List = () => {
   const [subcategories, setSubcategories] = useState([]);
   const [subcategory, setSubcategory] = useState("");
   const [brand, setBrand] = useState("");
-  const [minPrice, setMinPrice] = useState(0);
-  const [maxPrice, setMaxPrice] = useState(10000);
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
 
   // Sorting & Pagination
-  const [sortBy, setSortBy] = useState("date"); // match backend
+  const [sortBy, setSortBy] = useState("createdAt");
   const [order, setOrder] = useState("desc");
   const [page, setPage] = useState(1);
   const [limit] = useState(10);
   const [totalPages, setTotalPages] = useState(1);
 
-  // Fetch categories dynamically
-  const fetchFilters = async () => {
-    try {
-      const { data } = await axios.get(`${backendUrl}/api/category/list`); // adjust endpoint
-      setCategories(data.categories || []);
-    } catch (error) {
-      console.error("Error fetching categories:", error);
-    }
-  };
+  const navigate = useNavigate();
 
+  // ✅ Fetch categories
   useEffect(() => {
-    fetchFilters();
+    const fetchCategories = async () => {
+      try {
+        const { data } = await axios.get(`${backendUrl}/api/category/list`);
+        if (data.success) {
+          setCategories(data.data.filter((c) => c.isActive));
+        }
+      } catch (error) {
+        console.error("Error fetching categories:", error);
+      }
+    };
+    fetchCategories();
   }, []);
 
+  // ✅ Update subcategories when category changes
   useEffect(() => {
     if (category) {
-      const fetchSubcategories = async () => {
-        try {
-          const { data } = await axios.get(`/api/subcategories/list?category=${category}`);
-          setSubcategories(data.subcategories || []);
-        } catch (error) {
-          console.error("Error fetching subcategories:", error);
-        }
-      };
-      fetchSubcategories();
+      const selectedCat = categories.find((cat) => cat._id === category);
+      const activeSubs = selectedCat?.subcategories?.filter((s) => s.isActive) || [];
+      setSubcategories(activeSubs);
+      setSubcategory("");
     } else {
       setSubcategories([]);
       setSubcategory("");
     }
-  }, [category]);
+  }, [category, categories]);
 
-  // Fetch products
+  // ✅ Fetch products
   const fetchProducts = async () => {
     setLoading(true);
     try {
       const params = {
         search,
         category,
-        subCategory: subcategory, // match backend field
+        subcategory,
         brand,
         minPrice,
         maxPrice,
@@ -73,8 +74,14 @@ const List = () => {
       };
 
       const { data } = await axios.get(`${backendUrl}/api/product/list`, { params });
-      setProducts(data.products || []);
-      setTotalPages(data.pages || 1);
+
+      if (data.success) {
+        setProducts(data.products || []);
+        setTotalPages(data.pages || 1);
+      } else {
+        setProducts([]);
+        setTotalPages(1);
+      }
     } catch (error) {
       console.error("Error fetching products:", error);
       setProducts([]);
@@ -89,6 +96,34 @@ const List = () => {
 
   const handlePageClick = (selectedItem) => {
     setPage(selectedItem.selected + 1);
+  };
+
+  // 🗑️ Delete Product Handler
+  const handleDelete = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this product?")) return;
+
+    try {
+      const token = localStorage.getItem("token");
+      const { data } = await axios.delete(`${backendUrl}/api/product/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (data.success) {
+        toast("Product deleted successfully!");
+        fetchProducts();
+      } else {
+        alert(data.message || "Failed to delete product.");
+      }
+    } catch (error) {
+      console.error("Error deleting product:", error);
+      alert("Something went wrong while deleting the product.");
+    }
+  };
+
+  const handleView = (id) => {
+    navigate(`/product/${id}`);
   };
 
   return (
@@ -112,7 +147,9 @@ const List = () => {
         >
           <option value="">All Categories</option>
           {categories.map((cat) => (
-            <option key={cat._id} value={cat.name}>{cat.name}</option> // send string
+            <option key={cat._id} value={cat._id}>
+              {cat.name}
+            </option>
           ))}
         </select>
 
@@ -124,7 +161,9 @@ const List = () => {
         >
           <option value="">All Subcategories</option>
           {subcategories.map((sub) => (
-            <option key={sub._id} value={sub.name}>{sub.name}</option> // send string
+            <option key={sub._id} value={sub._id}>
+              {sub.name}
+            </option>
           ))}
         </select>
 
@@ -136,29 +175,38 @@ const List = () => {
           className="border p-2 rounded"
         />
 
-        {/* Price Range */}
         <div className="flex gap-2 items-center">
           <input
             type="number"
-            placeholder="Min Price"
+            placeholder="Min"
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
             className="border p-2 rounded w-24"
           />
           <input
             type="number"
-            placeholder="Max Price"
+            placeholder="Max"
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
             className="border p-2 rounded w-24"
           />
         </div>
 
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="border p-2 rounded">
-          <option value="date">Created At</option>
+        <select
+          value={sortBy}
+          onChange={(e) => setSortBy(e.target.value)}
+          className="border p-2 rounded"
+        >
+          <option value="createdAt">Created At</option>
           <option value="price">Price</option>
+          <option value="name">Name</option>
         </select>
-        <select value={order} onChange={(e) => setOrder(e.target.value)} className="border p-2 rounded">
+
+        <select
+          value={order}
+          onChange={(e) => setOrder(e.target.value)}
+          className="border p-2 rounded"
+        >
           <option value="desc">Desc</option>
           <option value="asc">Asc</option>
         </select>
@@ -167,29 +215,110 @@ const List = () => {
       {/* Product Grid */}
       {loading ? (
         <p>Loading...</p>
-      ) : (
+      ) : products.length ? (
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {products?.length ? (
-            products.map((product) => (
-              <div key={product._id} className="border p-4 rounded shadow">
-                {product.image?.length > 0 && (
-                  <img
-                    src={product.image[0]}
-                    alt={product.name}
-                    className="w-full h-48 object-cover mb-2 rounded"
-                  />
-                )}
-                <h2 className="font-bold">{product.name}</h2>
-                {product.brand && <p className="text-gray-500">{product.brand}</p>}
-                {product.category && <p className="text-gray-500">{product.category}</p>}
-                {product.subCategory && <p className="text-gray-500">{product.subCategory}</p>}
-                <p className="mt-2 font-bold">₹{product.price}</p>
+          {products.map((product) => (
+            <div key={product._id} className="border p-4 rounded shadow relative">
+              {product.images?.length > 0 && (
+                <img
+                  src={product.images[0].url}
+                  alt={product.images[0].alt || product.name}
+                  className="w-full h-48 object-cover mb-2 rounded"
+                />
+              )}
+
+              <h2 className="font-bold text-lg">{product.name}</h2>
+              <p className="text-sm text-gray-600 capitalize">
+                Type: {product.productType || "other"}
+              </p>
+              {product.brand && <p className="text-gray-500">{product.brand}</p>}
+              {product.category?.name && (
+                <p className="text-gray-500">{product.category.name}</p>
+              )}
+              {product.subcategory?.name && (
+                <p className="text-gray-500">{product.subcategory.name}</p>
+              )}
+
+              {/* 🧷 Product Type Specific Rendering */}
+              {product.productType === "clothing" && product.size?.length > 0 && (
+                <p className="mt-1 text-sm">
+                  <strong>Sizes:</strong> {product.size.join(", ")}
+                </p>
+              )}
+
+              {product.productType === "grocery" && product.variants?.length > 0 && (
+                <div className="mt-2 text-sm">
+                  <strong>Variants:</strong>
+                  <ul className="list-disc ml-5">
+                    {product.variants.map((v, i) => (
+                      <li key={i}>
+                        {v.quantity} {v.unit} — ₹{v.price} ({v.stock} in stock)
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {product.productType === "other" && (
+                <>
+                  {product.weight?.length > 0 && (
+                    <p className="text-sm mt-1">
+                      <strong>Weights:</strong> {product.weight.join(", ")} kg
+                    </p>
+                  )}
+                  {product.variants?.length > 0 && (
+                    <div className="mt-1 text-sm">
+                      <strong>Variants:</strong>
+                      <ul className="list-disc ml-5">
+                        {product.variants.map((v, i) => (
+                          <li key={i}>
+                            {v.quantity} {v.unit} — ₹{v.price} ({v.stock} in stock)
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </>
+              )}
+
+              {product.material && (
+                <p className="text-sm text-gray-600 mt-1">
+                  <strong>Material:</strong> {product.material}
+                </p>
+              )}
+
+              {product.expiryDate && (
+                <p className="text-sm text-gray-600 mt-1">
+                  <strong>Expiry:</strong>{" "}
+                  {new Date(product.expiryDate).toLocaleDateString()}
+                </p>
+              )}
+
+              {/* 🏷️ Show price only if not grocery */}
+              {product.productType !== "grocery" && (
+                <p className="mt-2 font-bold text-lg">₹{product.price}</p>
+              )}
+
+
+              <div className="flex gap-2 mt-3">
+                <button
+                  onClick={() => handleView(product._id)}
+                  className="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-sm"
+                >
+                  View
+                </button>
+                <button
+                  onClick={() => handleDelete(product._id)}
+                  className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm"
+                >
+                  Delete
+                </button>
               </div>
-            ))
-          ) : (
-            <p>No products found.</p>
-          )}
+            </div>
+          ))}
         </div>
+      ) : (
+        <p>No products found.</p>
       )}
 
       {/* Pagination */}

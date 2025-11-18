@@ -1,97 +1,99 @@
-import React, { useContext, useEffect, useState } from 'react';
-import { ShopContext } from '../context/ShopContext';
-import Title from '../components/Title';
-import { assets } from '../assets/frontend_assets/asset';
-import CartTotal from '../components/CartTotal';
+import React, { useContext, useEffect, useState } from "react";
+import { ShopContext } from "../context/ShopContext";
+import Title from "../components/Title";
+import { assets } from "../assets/frontend_assets/asset";
+import CartTotal from "../components/CartTotal";
 
 const Cart = () => {
-  const { products, currency, cartItems, updateQuantity, navigate, token } = useContext(ShopContext);
+  const { cartItems, currency, updateQuantity, removeFromCart, navigate, token } = useContext(ShopContext);
   const [cartData, setCartData] = useState([]);
 
   useEffect(() => {
-    if (products.length > 0) {
-      const tempData = [];
-      for (const items in cartItems) {
-        for (const item in cartItems[items]) {
-          if (cartItems[items][item] > 0) {
-            tempData.push({
-              _id: items,
-              size: item,
-              quantity: cartItems[items][item]
-            });
-          }
-        }
-      }
-      setCartData(tempData);
-    }
-  }, [cartItems, products]);
+    setCartData(cartItems || []);
+  }, [cartItems]);
 
   const handleCheckout = () => {
-    if (cartData.length === 0) {
-      alert('Your cart is empty! Please add items before proceeding to checkout.');
+    if (!cartData.length) {
+      alert("Your cart is empty! Please add items before checkout.");
       return;
     }
-
-    if (token) {
-      // ✅ User is logged in
-      navigate('/place-order');
-    } else {
-      // ❌ Not logged in → redirect to login
-      navigate('/login');
-    }
+    navigate(token ? "/place-order" : "/login");
   };
 
   return (
-    <div className='pt-14'>
-      <div className='text-2xl mb-3'>
-        <Title text1={'YOUR'} text2={'CART'} />
+    <div className="pt-14">
+      <div className="text-2xl mb-3">
+        <Title text1={"YOUR"} text2={"CART"} />
       </div>
 
       <div>
         {cartData.map((item, index) => {
-          const productData = products.find((product) => product._id === item._id);
+          const product = item.productDetails || [];
+          
+          // Extract productId, size, and attributes safely
+          const productId = item.product?._id || item.product;
+          const sizeArray = Array.isArray(item.size) ? item.size : [item.size];
+          const attributes = item.attributes || [];
+
+          // Handler for quantity change
+          const onQuantityChange = (newQuantity) => {
+            if (newQuantity > 0) {
+              updateQuantity(productId, sizeArray, newQuantity, attributes);
+            }
+          };
+
           return (
-            <div key={index} className='py-4 text-gray-700 grid grid-cols-[4fr_0.5fr_0.5fr] sm:grid-cols-[4fr_2fr_0.5fr] items-center gap-4'>
-              <div className='flex items-start gap-6'>
-                <img className='w-16 sm:w-20' src={productData.image[0]} alt="" />
+            <div
+              key={item._id || index}
+              className="py-4 text-gray-700 grid grid-cols-[4fr_0.5fr_0.5fr] sm:grid-cols-[4fr_2fr_0.5fr] items-center gap-4"
+            >
+              <div className="flex items-start gap-6">
+                <img
+                  className="w-16 sm:w-20"
+                  src={product.images?.[0]?.url || assets.placeholder_img}
+                  alt={product.name || "Product"}
+                />
                 <div>
-                  <p className='text-xs sm:text-lg font-medium'>{productData.name}</p>
-                  <div className='flex items-center gap-5 mt-2'>
-                    <p>{currency}{productData.price}</p>
-                    <p className='px-2 sm:px-3 sm:py-1 border bg-slate-50'>{item.size}</p>
+                  <p className="text-xs sm:text-lg font-medium">{product.name}</p>
+                  <div className="flex items-center gap-5 mt-2">
+                    <p>{currency}{item.price}</p>
+                    {item.size && (
+                      <p className="px-2 sm:px-3 sm:py-1 border bg-slate-50">{item.size}</p>
+                    )}
                   </div>
                 </div>
               </div>
+
+              {/* Quantity input */}
               <input
-                onChange={(e) =>
-                  e.target.value === '' || e.target.value === '0'
-                    ? null
-                    : updateQuantity(item._id, item.size, Number(e.target.value))
-                }
-                className='border max-w-10 sm:max-w-20 px-1 sm:px-2 py-1'
                 type="number"
                 min={1}
-                defaultValue={item.quantity}
+                value={item.quantity}
+                onChange={(e) => onQuantityChange(Number(e.target.value))}
+                className="border max-w-10 sm:max-w-20 px-1 sm:px-2 py-1"
               />
+
+              {/* Remove button */}
               <img
-                onClick={() => updateQuantity(item._id, item.size, 0)}
-                className='w-4 mr-4 sm:w-5 cursor-pointer'
+                onClick={() => removeFromCart(item._id)}
+                className="w-4 mr-4 sm:w-5 cursor-pointer"
                 src={assets.bin_icon}
-                alt=""
+                alt="Remove"
               />
             </div>
           );
         })}
       </div>
 
-      <div className='flex justify-end my-20'>
-        <div className='w-full sm:w-[450px]'>
+      <div className="flex justify-end my-20">
+        <div className="w-full sm:w-[450px]">
           <CartTotal />
-          <div className='w-full text-end'>
+          <div className="w-full text-end">
             <button
               onClick={handleCheckout}
-              disabled={cartData.length === 0}
-              className={`bg-black text-white text-sm my-8 px-8 py-3 ${cartData.length === 0 ? 'opacity-50 cursor-not-allowed' : ''}`}
+              disabled={!cartData.length}
+              className={`bg-black text-white text-sm my-8 px-8 py-3 ${!cartData.length ? "opacity-50 cursor-not-allowed" : ""
+                }`}
             >
               PROCEED TO CHECKOUT
             </button>

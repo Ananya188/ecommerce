@@ -14,30 +14,54 @@ export const addProduct = async (req, res) => {
     const {
       name,
       description,
-      price,
       category,
       subcategory,
       brand,
       size,
-      discountPrice,
-      stock,
       isFeatured,
       isBestseller,
       sku,
       productType,
-      unit,
       weight,
       expiryDate,
       material,
       attributes,
+      variants, // 🆕 now optional
+      price, // 🆕 added price field
     } = req.body;
 
     // 🧠 Validate required fields
-    if (!name || !price || !category) {
-      logger.warn("Missing required product fields");
-      return res
-        .status(400)
-        .json({ success: false, message: "Name, price, and category are required" });
+    if (!name || !category) {
+      return res.status(400).json({
+        success: false,
+        message: "Name and category are required",
+      });
+    }
+
+    // 🔍 Validate and parse price if provided
+    let parsedPrice = null;
+    if (price !== undefined) {
+      parsedPrice = Number(price);
+      if (isNaN(parsedPrice) || parsedPrice < 0) {
+        return res.status(400).json({
+          success: false,
+          message: "Price must be a positive number",
+        });
+      }
+    }
+
+    // 🔍 Parse and validate variants only if provided
+    let parsedVariants = [];
+    if (variants) {
+      parsedVariants =
+        typeof variants === "string" ? JSON.parse(variants) : variants;
+
+      if (!Array.isArray(parsedVariants)) {
+        return res.status(400).json({
+          success: false,
+          message: "Variants must be an array if provided",
+        });
+      }
     }
 
     // 🔍 Find category by ID or name
@@ -62,11 +86,7 @@ export const addProduct = async (req, res) => {
           s.name.toLowerCase() === subcategory.toLowerCase() ||
           s.slug === subcategory.toLowerCase()
       );
-      if (sub) {
-        subcategoryId = sub._id;
-      } else {
-        logger.warn(`Subcategory '${subcategory}' not found inside category '${categoryDoc.name}'`);
-      }
+      if (sub) subcategoryId = sub._id;
     }
 
     // 🖼️ Handle Cloudinary image uploads
@@ -84,27 +104,31 @@ export const addProduct = async (req, res) => {
     const productData = {
       name,
       description,
-      price: Number(price),
-      discountPrice: discountPrice ? Number(discountPrice) : undefined,
       category: categoryDoc._id,
       subcategory: subcategoryId,
       brand,
-      stock: stock ? Number(stock) : 0,
       isFeatured: isFeatured === "true" || isFeatured === true,
       isBestseller: isBestseller === "true" || isBestseller === true,
       size: size ? (typeof size === "string" ? JSON.parse(size) : size) : [],
       images: imageUrls,
       sku: sku || `SKU-${Date.now()}`,
-
-      // 🆕 Added fields for grocery / other product types
       productType: productType || "other",
-      unit: unit?.trim(),
       weight: weight ? Number(weight) : undefined,
       expiryDate: expiryDate ? new Date(expiryDate) : undefined,
       material: material?.trim(),
       attributes:
         typeof attributes === "string" ? JSON.parse(attributes) : attributes || {},
     };
+
+    // 🔄 Only include price if provided
+    if (parsedPrice !== null) {
+      productData.price = parsedPrice;
+    }
+
+    // 🔄 Only include variants if provided
+    if (parsedVariants.length > 0) {
+      productData.variants = parsedVariants;
+    }
 
     // 🏗️ Create product
     const product = await Product.create(productData);
@@ -134,8 +158,8 @@ export const listProducts = async (req, res) => {
   try {
     const {
       search,
-      category,
-      subcategory,
+      category,      // can be name or ObjectId
+      subcategory,   // can be ObjectId, name, or slug
       brand,
       minPrice,
       maxPrice,
@@ -158,28 +182,20 @@ export const listProducts = async (req, res) => {
       ];
     }
 
-    // 🏷 Category & Subcategory
+    // 🏷️ Category filter
     if (category) {
-      const categoryFilter = mongoose.Types.ObjectId.isValid(category)
-        ? { _id: category }
-        : { name: new RegExp(`^${category}$`, "i") };
+      let categoryDoc = null;
 
-      const match = { ...categoryFilter };
-      if (subcategory) {
-        match["subcategories"] = {
-          $elemMatch: mongoose.Types.ObjectId.isValid(subcategory)
-            ? { _id: new mongoose.Types.ObjectId(subcategory) }
-            : { name: new RegExp(`^${subcategory}$`, "i") },
-        };
+      // If category is ObjectId
+      if (mongoose.Types.ObjectId.isValid(category)) {
+        categoryDoc = await Category.findById(category);
+      } else {
+        // Otherwise search by name (case-insensitive)
+        categoryDoc = await Category.findOne({ name: new RegExp(`^${category}$`, "i") });
       }
 
-      const categoryDoc = await Category.findOne(match, { _id: 1, "subcategories._id": 1 });
-      if (categoryDoc) {
-        query.category = categoryDoc._id;
-        if (subcategory && categoryDoc.subcategories?.length) {
-          query.subcategory = categoryDoc.subcategories[0]._id;
-        }
-      } else {
+      if (!categoryDoc) {
+        // No matching category
         return res.status(200).json({
           success: true,
           count: 0,
@@ -189,14 +205,51 @@ export const listProducts = async (req, res) => {
           products: [],
         });
       }
+
+      query.category = categoryDoc._id;
+
+      // 🏷️ Subcategory filter (embedded)
+      if (subcategory) {
+        let matchedSub = null;
+
+        // Check if subcategory param is a valid ObjectId
+        if (mongoose.Types.ObjectId.isValid(subcategory)) {
+          matchedSub = categoryDoc.subcategories.find(
+            (s) => s._id.toString() === subcategory
+          );
+        }
+
+        // If not found by ID, try matching by name or slug
+        if (!matchedSub) {
+          matchedSub = categoryDoc.subcategories.find(
+            (s) =>
+              s.name.toLowerCase() === subcategory.toLowerCase() ||
+              s.slug === subcategory.toLowerCase()
+          );
+        }
+
+        if (matchedSub) {
+          query.subcategory = matchedSub._id;
+        } else {
+          // No matching subcategory → return empty
+          return res.status(200).json({
+            success: true,
+            count: 0,
+            total: 0,
+            page: 1,
+            pages: 1,
+            products: [],
+          });
+        }
+      }
     }
 
-    // 🏭 Filter by brand
+    // 🏭 Brand filter
     if (brand) {
       query.brand = new RegExp(`^${brand}$`, "i");
     }
 
-    // 🧺 Filter by product type (clothing, grocery, accessory, etc.)
+    // 🧺 Product type filter
     if (productType) {
       query.productType = new RegExp(`^${productType}$`, "i");
     }
@@ -210,6 +263,7 @@ export const listProducts = async (req, res) => {
 
     // 📊 Pagination & Sorting
     const total = await Product.countDocuments(query);
+
     let productsQuery = Product.find(query)
       .sort({ [sortBy]: order === "asc" ? 1 : -1 })
       .lean();
@@ -234,6 +288,8 @@ export const listProducts = async (req, res) => {
     return res.status(500).json({ success: false, message: "Internal server error" });
   }
 };
+
+
 
 /**
  * @desc Get single product details
@@ -347,3 +403,145 @@ export const removeProduct = async (req, res) => {
     return res.status(500).json({ success: false, message: "Internal server error" });
   }
 };
+
+/**
+ * @desc Update an existing product
+ * @route PUT /api/products/:id
+ * @access Admin
+ */
+export const updateProduct = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: "Invalid product ID" });
+    }
+
+    const existingProduct = await Product.findById(id);
+    if (!existingProduct) {
+      return res.status(404).json({ success: false, message: "Product not found" });
+    }
+
+    const {
+      name,
+      description,
+      category,
+      subcategory,
+      brand,
+      size,
+      isFeatured,
+      isBestseller,
+      sku,
+      productType,
+      weight,
+      expiryDate,
+      material,
+      attributes,
+      variants, // 🆕 added
+      removeOldImages,
+    } = req.body;
+
+    let updatedFields = {};
+
+    // 🔍 Category & subcategory handling
+    if (category) {
+      let categoryDoc;
+      if (mongoose.Types.ObjectId.isValid(category)) {
+        categoryDoc = await Category.findById(category);
+      } else {
+        categoryDoc = await Category.findOne({ name: new RegExp(`^${category}$`, "i") });
+      }
+      if (!categoryDoc) {
+        return res
+          .status(400)
+          .json({ success: false, message: `Category '${category}' not found` });
+      }
+      updatedFields.category = categoryDoc._id;
+
+      if (subcategory) {
+        const sub = categoryDoc.subcategories.find(
+          (s) =>
+            s.name.toLowerCase() === subcategory.toLowerCase() ||
+            s.slug === subcategory.toLowerCase() ||
+            s._id.toString() === subcategory
+        );
+        if (sub) updatedFields.subcategory = sub._id;
+      }
+    }
+
+    // 🖼️ Handle image uploads
+    let imageUrls = existingProduct.images || [];
+    const files = req.files ? Object.values(req.files).flat() : [];
+
+    if (files.length > 0) {
+      const uploadedImages = await Promise.all(
+        files.map(async (file) => {
+          const result = await cloudinary.uploader.upload(file.path, {
+            resource_type: "image",
+          });
+          return { url: result.secure_url, alt: file.originalname || name };
+        })
+      );
+      imageUrls = [...imageUrls, ...uploadedImages];
+    }
+
+    // 🧹 Remove old images if requested
+    if (removeOldImages) {
+      const removeList = Array.isArray(removeOldImages)
+        ? removeOldImages
+        : [removeOldImages];
+      imageUrls = imageUrls.filter((img) => !removeList.includes(img.url));
+    }
+
+    // 🧠 Assign updatable fields
+    Object.assign(updatedFields, {
+      ...(name && { name }),
+      ...(description && { description }),
+      ...(brand && { brand }),
+      ...(typeof isFeatured !== "undefined" && {
+        isFeatured: isFeatured === "true" || isFeatured === true,
+      }),
+      ...(typeof isBestseller !== "undefined" && {
+        isBestseller: isBestseller === "true" || isBestseller === true,
+      }),
+      ...(sku && { sku }),
+      ...(productType && { productType }),
+      ...(weight && { weight: Number(weight) }),
+      ...(expiryDate && { expiryDate: new Date(expiryDate) }),
+      ...(material && { material: material.trim() }),
+      ...(size && {
+        size: typeof size === "string" ? JSON.parse(size) : size,
+      }),
+      ...(attributes && {
+        attributes:
+          typeof attributes === "string" ? JSON.parse(attributes) : attributes,
+      }),
+      ...(variants && {
+        variants:
+          typeof variants === "string" ? JSON.parse(variants) : variants,
+      }), // 🆕 handle variants update
+      images: imageUrls,
+    });
+
+    const updatedProduct = await Product.findByIdAndUpdate(
+      id,
+      { $set: updatedFields },
+      { new: true, runValidators: true }
+    );
+
+    logger.info(`✅ Product updated: ${updatedProduct.name} (${updatedProduct._id})`);
+    return res.status(200).json({
+      success: true,
+      message: "Product updated successfully",
+      product: updatedProduct,
+    });
+  } catch (error) {
+    logger.error(`❌ Error updating product: ${error.message}`, { stack: error.stack });
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+      error: error.message,
+    });
+  }
+};
+

@@ -1,218 +1,151 @@
-import mongoose from "mongoose";
-import Order from "../models/orderModels.js";
+import crypto from "crypto";
+import Razorpay from "razorpay";
 import Product from "../models/productModel.js";
-import Payment from "../models/paymentModel.js";
-import logger from "../config/logger.js";
- // ✅ Import Winston
+import Order from "../models/orderModel.js";
 
-// ===============================
-// 🛒 CREATE NEW ORDER
-// ===============================
-export const createOrder = async (req, res) => {
-  const session = await mongoose.startSession();
-  session.startTransaction();
 
+const razorpay = new Razorpay({
+  key_id: process.env.RAZORPAY_KEY_ID,
+  key_secret: process.env.RAZORPAY_SECRET,
+});
+
+// ==============================
+// 🧾 COD ORDER
+// ==============================
+export const placeOrder = async (req, res) => {
   try {
-    const { items, shippingAddress, billingAddress, payment, tax, shippingFee, discount, couponCode } = req.body;
+    const { address, items, amount, paymentMethod } = req.body;
 
     if (!items || items.length === 0) {
-      return res.status(400).json({ message: "Order must contain at least one item" });
+      return res.status(400).json({ success: false, message: "No items to order" });
     }
 
-    const subtotal = items.reduce((acc, item) => acc + item.subtotal, 0);
-    const total = subtotal + (tax || 0) + (shippingFee || 0) - (discount || 0);
-
-    const order = await Order.create([{
+    const newOrder = new Order({
       user: req.user._id,
-      items,
-      shippingAddress,
-      billingAddress,
-      payment,
-      subtotal,
-      tax,
-      shippingFee,
-      discount,
-      total,
-      couponCode,
-      isPaid: false,
-      status: { stage: "pending" }
-    }], { session });
+      items: items.map(i => ({
+        product: i.product,    // ✅ FIXED (use real productId)
+        name: i.name,
+        price: i.price,
+        quantity: i.quantity,
+        size: i.size || null,   // optional
+      })),
+      shippingAddress: address,
+      totalAmount: amount,
+      paymentMethod,
+      paymentStatus: "Pending",
+      orderStatus: "Processing",
+    });
 
+    await newOrder.save();
+
+    // Optional: reduce stock
     for (const item of items) {
-      const product = await Product.findById(item.product).session(session);
-      if (!product) throw new Error(`Product not found: ${item.name}`);
-      if (product.stock < item.quantity) throw new Error(`Insufficient stock for: ${item.name}`);
-
-      product.stock -= item.quantity;
-      await product.save({ session });
+      await Product.findByIdAndUpdate(item.product, { $inc: { stock: -item.quantity } }); // ✅ FIXED
     }
 
-    if (payment) {
-      await Payment.findByIdAndUpdate(payment, { status: "initiated" }, { session });
-    }
-
-    await session.commitTransaction();
-    session.endSession();
-
-    logger.info(`Order created successfully: ${order[0].orderNumber}`);
-    res.status(201).json({ success: true, message: "Order created successfully", order: order[0] });
-
-  } catch (error) {
-    await session.abortTransaction();
-    session.endSession();
-
-    logger.error(`Create Order Error: ${error.message}`);
-    res.status(500).json({ success: false, message: "Failed to create order", error: error.message });
+    res.json({ success: true, message: "Order placed successfully", order: newOrder });
+  } catch (err) {
+    console.error("Error placing COD order:", err);
+    res.status(500).json({ success: false, message: err.message });
   }
 };
 
-// ===============================
-// 📦 GET ALL ORDERS (ADMIN)
-// ===============================
-export const getAllOrders = async (req, res) => {
-  try {
-    const orders = await Order.find()
-      .populate("user", "name email")
-      .populate("items.product", "name price image")
-      .sort({ createdAt: -1 });
 
-    logger.info(`Fetched all orders (count: ${orders.length})`);
-    res.status(200).json({ success: true, count: orders.length, orders });
-  } catch (error) {
-    logger.error(`Get All Orders Error: ${error.message}`);
-    res.status(500).json({ success: false, message: "Failed to fetch orders", error: error.message });
-  }
-};
-
-// ===============================
-// 👤 GET USER’S ORDERS
-// ===============================
+// ==============================
+// 📦 GET ALL ORDERS OF A USER
+// ==============================
 export const getUserOrders = async (req, res) => {
   try {
-    const orders = await Order.find({ user: req.user._id })
-      .populate("items.product", "name price image")
+    const userId = req.user._id;
+
+    const orders = await Order.find({ user: userId }) // fetch product details
       .sort({ createdAt: -1 });
 
-    logger.info(`User ${req.user._id} fetched their orders (count: ${orders.length})`);
-    res.status(200).json({ success: true, count: orders.length, orders });
-  } catch (error) {
-    logger.error(`Get User Orders Error: ${error.message}`);
-    res.status(500).json({ success: false, message: "Failed to fetch your orders", error: error.message });
+    res.json({ success: true, orders });
+  } catch (err) {
+    console.error("Error fetching user orders:", err);
+    res.status(500).json({ success: false, message: err.message });
   }
 };
 
-// ===============================
-// 🔍 GET SINGLE ORDER BY ID OR NUMBER
-// ===============================
-export const getOrderById = async (req, res) => {
+// ==============================
+// 💰 RAZORPAY PAYMENT
+// ==============================
+export const razorpayPayment = async (req, res) => {
   try {
-    const { id } = req.params;
-    const order = await Order.findOne({ $or: [{ _id: id }, { orderNumber: id }] })
-      .populate("user", "name email")
-      .populate("items.product", "name price image");
+    const { amount } = req.body;
 
-    if (!order) {
-      logger.warn(`Order not found: ${id}`);
-      return res.status(404).json({ message: "Order not found" });
-    }
+    const order = await razorpay.orders.create({
+      amount: Math.round(amount * 100), // convert to paise
+      currency: "INR",
+      receipt: "receipt_" + Date.now(),
+    });
 
-    logger.info(`Fetched order: ${order.orderNumber}`);
-    res.status(200).json({ success: true, order });
-  } catch (error) {
-    logger.error(`Get Order Error: ${error.message}`);
-    res.status(500).json({ success: false, message: "Error fetching order", error: error.message });
+    res.json({ success: true, order });
+  } catch (err) {
+    console.error("Razorpay error:", err);
+    res.status(500).json({ success: false, message: err.message });
   }
 };
 
-// ===============================
-// 🔄 UPDATE ORDER STATUS (ADMIN)
-// ===============================
-export const updateOrderStatus = async (req, res) => {
-  const session = await mongoose.startSession();
-  session.startTransaction();
+export const keyRazopay = async (req,res) => {
+  res.status(200).json({
+    key: process.env.RAZORPAY_KEY_ID
+  })
+}
 
+// ===============================
+// VERIFY RAZORPAY PAYMENT
+// ===============================
+export const verifyRazorpayPayment = async (req, res) => {
   try {
-    const { orderId } = req.params;
-    const { stage, note } = req.body;
-    const allowedStages = ["pending","confirmed","processing","shipped","delivered","cancelled","returned"];
-    if (!allowedStages.includes(stage)) return res.status(400).json({ message: "Invalid status stage" });
+    const {
+      razorpay_payment_id,
+      razorpay_order_id,
+      razorpay_signature,
+      address,
+      items,
+      amount,
+    } = req.body;
 
-    const order = await Order.findById(orderId).session(session);
-    if (!order) return res.status(404).json({ message: "Order not found" });
+    const sign = razorpay_order_id + "|" + razorpay_payment_id;
+    const generated_signature = crypto
+      .createHmac("sha256", process.env.RAZORPAY_SECRET)
+      .update(sign)
+      .digest("hex");
 
-    order.status = { stage, updatedAt: Date.now(), note };
-    if (stage === "delivered") {
-      order.isDelivered = true;
-      order.deliveredAt = Date.now();
-    }
-    if (stage === "cancelled") {
-      order.cancelledAt = Date.now();
-      for (const item of order.items) {
-        const product = await Product.findById(item.product).session(session);
-        if (product) {
-          product.stock += item.quantity;
-          await product.save({ session });
-        }
-      }
+    if (generated_signature !== razorpay_signature) {
+      return res.json({ success: false, message: "Invalid Razorpay signature" });
     }
 
-    await order.save({ session });
-    await session.commitTransaction();
-    session.endSession();
+    const newOrder = await Order.create({
+      user: req.user._id,
+      items: items.map(i => ({
+        product: i.product,     // ✅ FIXED
+        name: i.name,
+        price: i.price,
+        quantity: i.quantity,
+        size: i.size || null,
+      })),
+      shippingAddress: address,
+      totalAmount: amount,
+      paymentMethod: "Razorpay",
+      paymentStatus: "paid",
+      razorpayPaymentId: razorpay_payment_id,
+      razorpayOrderId: razorpay_order_id,
+      razorpaySignature: razorpay_signature,
+      orderStatus: "Processing",
+    });
 
-    logger.info(`Order ${order.orderNumber} status updated to ${stage}`);
-    res.status(200).json({ success: true, message: "Order status updated", order });
-  } catch (error) {
-    await session.abortTransaction();
-    session.endSession();
+    res.json({
+      success: true,
+      message: "Payment verified & order created",
+      order: newOrder,
+    });
 
-    logger.error(`Update Order Status Error: ${error.message}`);
-    res.status(500).json({ success: false, message: "Failed to update order status", error: error.message });
+  } catch (err) {
+    console.error("Razorpay Verify Error:", err);
+    res.status(500).json({ success: false, message: "Server error" });
   }
 };
 
-// ===============================
-// ❌ CANCEL ORDER (USER)
-// ===============================
-export const cancelOrder = async (req, res) => {
-  const session = await mongoose.startSession();
-  session.startTransaction();
-
-  try {
-    const { orderId } = req.params;
-    const order = await Order.findById(orderId).session(session);
-    if (!order) return res.status(404).json({ message: "Order not found" });
-
-    if (order.user.toString() !== req.user._id.toString()) {
-      return res.status(403).json({ message: "Not authorized to cancel this order" });
-    }
-
-    if (["shipped", "delivered"].includes(order.status.stage)) {
-      return res.status(400).json({ message: "Cannot cancel shipped/delivered orders" });
-    }
-
-    order.status = { stage: "cancelled", updatedAt: Date.now(), note: "Cancelled by user" };
-    order.cancelledAt = Date.now();
-
-    for (const item of order.items) {
-      const product = await Product.findById(item.product).session(session);
-      if (product) {
-        product.stock += item.quantity;
-        await product.save({ session });
-      }
-    }
-
-    await order.save({ session });
-    await session.commitTransaction();
-    session.endSession();
-
-    logger.info(`Order ${order.orderNumber} cancelled by user ${req.user._id}`);
-    res.status(200).json({ success: true, message: "Order cancelled successfully", order });
-  } catch (error) {
-    await session.abortTransaction();
-    session.endSession();
-
-    logger.error(`Cancel Order Error: ${error.message}`);
-    res.status(500).json({ success: false, message: "Failed to cancel order", error: error.message });
-  }
-};

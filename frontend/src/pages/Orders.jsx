@@ -5,33 +5,57 @@ import axios from 'axios';
 
 const Orders = () => {
   const { backendUrl, token, currency } = useContext(ShopContext);
-  const [orderData, setorderData] = useState([]);
+  const [orderData, setOrderData] = useState([]);
 
   const loadOrderData = async () => {
     try {
-      if (!token) return null;
+      if (!token) return;
 
-      const response = await axios.post(
-        backendUrl + '/api/order/userorders',
-        {},
-        { headers: { token } }
+      const response = await axios.get(
+        `${backendUrl}/api/order/myorders`,
+        {
+          headers: { Authorization: `Bearer ${token}` }
+        }
       );
 
       if (response.data.success) {
-        let allOrdersItem = [];
-        response.data.orders.map((order) => {
-          order.items.map((item) => {
-            item['status'] = order.status;
-            item['payment'] = order.payment;
-            item['paymentMethod'] = order.paymentMethod;
-            item['date'] = order.date;
-            allOrdersItem.push(item);
+        let allItems = [];
+
+        response.data.orders.forEach(order => {
+          order.items.forEach(item => {
+            const product = item.product || {};
+
+            const productImage =
+              product?.images?.[0].url || "/placeholder.png";
+
+            const productName =
+              product?.name || item?.name || "Unknown Product";
+
+            const productPrice =
+              product?.price ?? item?.price ?? 0;
+
+            const size =
+              item?.size ||
+              product?.size?.[0] ||
+              "N/A";
+
+            allItems.push({
+              productImage,
+              productName,
+              productPrice,
+              quantity: item.quantity,
+              size,
+              status: order.orderStatus,
+              paymentMethod: order.paymentMethod,
+              date: order.createdAt
+            });
           });
         });
-        setorderData(allOrdersItem.reverse());
+
+        setOrderData(allItems);
       }
     } catch (error) {
-      console.error(error);
+      console.log("Order load error:", error);
     }
   };
 
@@ -39,77 +63,88 @@ const Orders = () => {
     loadOrderData();
   }, [token]);
 
-  const returnStatement =
-    'You can return your order within 15 days of delivery. Ensure the items are unused and in original packaging.';
-  const contactNumber = '+1-234-567-890';
-
   return (
     <div className="pt-16">
+
       <div className="text-2xl">
-        <Title text1={'MY'} text2={'ORDERS'} />
+        <Title text1="MY" text2="ORDERS" />
       </div>
-      <div>
+
+      <div className="mt-6">
+        {orderData.length === 0 && (
+          <p className="text-gray-500">No orders yet.</p>
+        )}
+
         {orderData.map((item, index) => (
           <div
             key={index}
-            className="py-4 text-gray-700 flex flex-col md:flex-row md:items-start md:justify-between gap-4 border-b border-gray-200"
+            className="py-4 border-b flex flex-col md:flex-row justify-between gap-4"
           >
-            {/* Order Item Details */}
-            <div className="flex items-start gap-6 text-sm md:w-2/3">
-              <img className="w-16 sm:w-20" src={item.image[0]} alt="" />
+
+            {/* LEFT SIDE */}
+            <div className="flex gap-4 text-sm md:w-2/3">
+              <img
+                src={item.productImage}
+                alt={item.productName}
+                className="w-20 h-20 object-cover rounded"
+              />
+
               <div>
-                <p className="sm:text-base font-medium">{item.name}</p>
-                <div className="flex items-center gap-3 mt-2 text-base text-gray-600">
-                  <p>
-                    {currency}
-                    {item.price}
-                  </p>
-                  <p>Quantity: {item.quantity}</p>
-                  <p>Size: {item.size}</p>
-                </div>
-                <p className="mt-2">
-                  Date:{' '}
-                  <span className="text-gray-400">
-                    {new Date(item.date).toDateString()}
-                  </span>
-                </p>
-                <p className="mt-2">
-                  Payment:{' '}
-                  <span className="text-gray-400">{item.paymentMethod}</span>
+                <p className="text-lg font-medium">{item.productName}</p>
+
+                <p className="text-gray-600 mt-1">
+                  {currency}{item.productPrice} × {item.quantity}
                 </p>
 
-                {/* Return & Contact Section */}
-                <div className="mt-3 p-3 bg-gray-100 rounded-md">
-                  <p className="text-sm mb-1">{returnStatement}</p>
-                  <p className="text-sm">
-                    Contact us:{' '}
-                    <a
-                      href={`tel:${contactNumber}`}
-                      className="text-blue-600 hover:underline"
-                    >
-                      {contactNumber}
-                    </a>
-                  </p>
-                </div>
+                <p className="text-gray-600 mt-1">
+                  Size: <span className="font-medium">{item.size}</span>
+                </p>
+
+                <p className="text-gray-600 mt-1">
+                  Order Date:{" "}
+                  <span className="text-gray-400">
+                    {new Date(item.date).toLocaleDateString()}
+                  </span>
+                </p>
+
+                <p className="text-gray-600 mt-1">
+                  Payment: <span className="text-gray-400">{item.paymentMethod}</span>
+                </p>
               </div>
             </div>
 
-            {/* Status & Actions */}
-            <div className="md:w-1/3 flex flex-col md:justify-between gap-2">
+            {/* RIGHT SIDE */}
+            <div className="md:w-1/3 flex flex-col justify-between">
               <div className="flex items-center gap-2">
-                <p className="min-w-2 h-2 rounded-full bg-green-500"></p>
-                <p className="text-sm md:text-base">{item.status}</p>
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    item.status === "Delivered"
+                      ? "bg-green-500"
+                      : item.status === "Shipped"
+                      ? "bg-blue-500"
+                      : item.status === "Processing"
+                      ? "bg-orange-500"
+                      : "bg-gray-400"
+                  }`}
+                ></span>
+
+                <p className="text-sm md:text-base font-medium">
+                  {item.status}
+                </p>
               </div>
+
               <button
                 onClick={loadOrderData}
-                className="border px-4 py-2 text-sm font-medium rounded-sm mt-2 md:mt-0"
+                className="border px-4 py-2 rounded mt-2 text-sm"
               >
                 Track Order
               </button>
             </div>
+
           </div>
         ))}
       </div>
+
     </div>
   );
 };

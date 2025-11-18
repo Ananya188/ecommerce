@@ -9,12 +9,14 @@ import Login from './components/Login'
 import { ToastContainer } from 'react-toastify';
 import Dashboard from './pages/Dashboard'
 import Customer from './pages/Customer'
-import Inventory from './pages/Inventory'
 import Shipping from './pages/Shipping'
 import Marketing from './pages/Marketing'
 import Review from './components/Review'
 import CreateAdmin from './components/CreateAdmin'
 import ManageAdmin from './components/ManageAdmin'
+import EditProduct from './pages/EditProduct'
+import ProductDetail from './pages/ProductDetails'
+import Category from './components/Category'
 // import Product from './components/Product'
 
 
@@ -48,13 +50,15 @@ const App = () => {
                 <Route path='/products/list' element={<List token={token} />} />
                 <Route path='/orders' element={<Orders token={token} />} />
                 <Route path='/customer' element={<Customer/>}/>
-                <Route path='/inventory' element={<Inventory />}/>
                 <Route path='/shipping' element={<Shipping />}/>
                 <Route path='/marketing' element={<Marketing/>}/>
                 <Route path='/review' element={<Review />}/>
-
+                <Route path='/edit-product/:id' element={<EditProduct token={token} />}/>
+                <Route path='/product/:id' element={<ProductDetail/>}/>
                 <Route path='/users/create-admin' element={<CreateAdmin token={token} />}/>
                 <Route path='/users/manage-admins' element={<ManageAdmin />}/>
+                <Route path='/category' element={<Category/>}/>
+
               </Routes>
             </div>
           </div>

@@ -1,392 +1,516 @@
-import React, { useState } from 'react'
-import axios from 'axios'
-import { toast } from 'react-toastify'
-import { backendUrl } from '../App'
-import { assets } from '../assets/assets'
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { toast } from "react-toastify";
+import { backendUrl } from "../App";
+import { assets } from "../assets/assets";
 
 const Add = ({ token }) => {
-  const [images, setImages] = useState([false, false, false, false])
-  const [name, setName] = useState('')
-  const [description, setDescription] = useState('')
-  const [price, setPrice] = useState('')
-  const [stock, setStock] = useState(0)
-  const [category, setCategory] = useState('')
-  const [subCategory, setSubCategory] = useState('')
-  const [bestseller, setBestseller] = useState(false)
-  const [sizes, setSizes] = useState([])
-  const [tags, setTags] = useState('')
-  const [discountType, setDiscountType] = useState('none')
-  const [discountValue, setDiscountValue] = useState(0)
-  const [active, setActive] = useState(true)
-  const [variants, setVariants] = useState([])
-  const [bulkFile, setBulkFile] = useState(null)
+  const [images, setImages] = useState([false, false, false, false]);
+  const [name, setName] = useState("");
+  const [description, setDescription] = useState("");
+  const [price, setPrice] = useState("");
+  const [stock, setStock] = useState(0);
+  const [category, setCategory] = useState("");
+  const [subcategory, setSubcategory] = useState("");
+  const [brand, setBrand] = useState("");
+  const [isBestseller, setIsBestseller] = useState(false);
+  const [isFeatured, setIsFeatured] = useState(false);
 
-  const categoryOptions = ['Clothing-Line', 'Grocery', 'Others']
-  const subCategoryOptions = {
-    'Clothing-Line': ['Storiaa', 'Ananya', 'Jagradti'],
-    Grocery: ['Fruits', 'Vegetables', 'Snacks'],
-    Others: ['Bag', 'BedSheet', 'Safty-Jackets'],
-  }
+  // ✅ Sizes dropdown options
+  const clothingSizes = ["XS", "S", "M", "L", "XL", "XXL"];
+  const [sizes, setSizes] = useState([]);
 
-  // -------- CSV Bulk Upload --------
-  const handleBulkUpload = async () => {
-    if (!bulkFile) return toast.warn('Please select a CSV file first!')
-    const formData = new FormData()
-    formData.append('file', bulkFile)
+  const unitOptions = ["kg", "g", "litre", "ml", "pcs", "dozen", "pack"];
+  const [variants, setVariants] = useState([]);
+  const [variantQty, setVariantQty] = useState("");
+  const [variantUnit, setVariantUnit] = useState("");
+  const [variantPrice, setVariantPrice] = useState("");
+  const [variantStock, setVariantStock] = useState("");
 
-    try {
-      const response = await axios.post(`${backendUrl}/api/product/bulk-upload`, formData, {
-        headers: { token },
-      })
-      if (response.data.success) {
-        toast.success(`${response.data.count} products uploaded successfully!`)
-        setBulkFile(null)
-      } else toast.error(response.data.message)
-    } catch (err) {
-      console.error(err)
-      toast.error('Bulk upload failed')
+  const [productType, setProductType] = useState("other");
+  const [weight, setWeight] = useState("");
+  const [expiryDate, setExpiryDate] = useState("");
+  const [material, setMaterial] = useState("");
+  const [attributes, setAttributes] = useState({});
+  const [attributeKey, setAttributeKey] = useState("");
+  const [attributeValue, setAttributeValue] = useState("");
+
+  const [categories, setCategories] = useState([]);
+  const [subCategories, setSubCategories] = useState([]);
+
+  // ✅ Fetch categories
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const { data } = await axios.get(`${backendUrl}/api/category/list`);
+        if (data.success) {
+          setCategories(data.data || []);
+        } else {
+          toast.error("Failed to load categories");
+        }
+      } catch (error) {
+        console.error(error);
+        toast.error("Error fetching categories");
+      }
+    };
+    fetchCategories();
+  }, []);
+
+  // ✅ Load subcategories dynamically
+  useEffect(() => {
+    if (category) {
+      const selectedCategory = categories.find((cat) => cat.name === category);
+      if (selectedCategory && Array.isArray(selectedCategory.subcategories)) {
+        const activeSubs = selectedCategory.subcategories.filter((s) => s.isActive);
+        setSubCategories(activeSubs);
+      } else {
+        setSubCategories([]);
+      }
+      setSubcategory("");
     }
-  }
+  }, [category, categories]);
 
-  // -------- Product Submit --------
-  const onSubmitHandler = async (e) => {
-    e.preventDefault()
+  useEffect(() => {
+    if (productType === "grocery") {
+      setPrice("");
+      setStock(0);
+    }
+  }, [productType]);
 
+  // ✅ Image handler
+  const handleImageChange = (e, index) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const updatedImages = [...images];
+    updatedImages[index] = file;
+    setImages(updatedImages);
+  };
+
+  // ✅ Add key-value attributes dynamically
+  const addAttribute = () => {
+    if (attributeKey && attributeValue) {
+      setAttributes((prev) => ({ ...prev, [attributeKey]: attributeValue }));
+      setAttributeKey("");
+      setAttributeValue("");
+    }
+  };
+
+  // ✅ Handle Product Submit
+  const handleAddProduct = async (e) => {
+    e.preventDefault();
     try {
-      const formData = new FormData()
-      formData.append('name', name)
-      formData.append('description', description)
-      formData.append('price', price)
-      formData.append('stock', stock)
-      formData.append('category', category)
-      formData.append('subCategory', subCategory)
-      formData.append('bestseller', bestseller)
-      formData.append('sizes', JSON.stringify(sizes))
-      formData.append('tags', tags)
-      formData.append('discountType', discountType)
-      formData.append('discountValue', discountValue)
-      formData.append('active', active)
-      formData.append('variants', JSON.stringify(variants))
+      const formData = new FormData();
+      images.forEach((image) => {
+        if (image) formData.append("images", image);
+      });
 
-      images.forEach((img, i) => img && formData.append(`image${i + 1}`, img))
+      formData.append("name", name);
+      formData.append("description", description);
+      formData.append("price", price);
+      formData.append("stock", stock);
+      formData.append("category", category);
+      if (subcategory) formData.append("subcategory", subcategory);
+      if (brand) formData.append("brand", brand);
 
-      const response = await axios.post(`${backendUrl}/api/product/add`, formData, {
-        headers: { token },
-      })
+      formData.append("isBestseller", isBestseller);
+      formData.append("isFeatured", isFeatured);
+      formData.append("size", JSON.stringify(sizes));
+      formData.append("productType", productType);
+      formData.append("variants", JSON.stringify(variants));
+      if (weight) formData.append("weight", weight);
+      if (expiryDate) formData.append("expiryDate", expiryDate);
+      if (material) formData.append("material", material);
+      formData.append("attributes", JSON.stringify(attributes));
+
+      const response = await axios.post(`${backendUrl}/api/product/addProduct`, formData, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "multipart/form-data",
+        },
+      });
 
       if (response.data.success) {
-        toast.success(response.data.message)
-        resetForm()
-      } else toast.error(response.data.message)
+        toast.success("✅ Product added successfully!");
+        setName("");
+        setDescription("");
+        setPrice("");
+        setStock(0);
+        setCategory("");
+        setSubcategory("");
+        setBrand("");
+        setIsBestseller(false);
+        setIsFeatured(false);
+        setSizes([]);
+        setProductType("other");
+        setVariants([]);
+        setWeight("");
+        setExpiryDate("");
+        setMaterial("");
+        setAttributes({});
+        setImages([false, false, false, false]);
+      } else {
+        toast.error(response.data.message || "Failed to add product");
+      }
     } catch (error) {
-      console.error(error)
-      toast.error(error.message)
+      console.error(error);
+      toast.error(error.response?.data?.message || "Error adding product");
     }
-  }
-
-  const resetForm = () => {
-    setName('')
-    setDescription('')
-    setPrice('')
-    setStock(0)
-    setCategory('')
-    setSubCategory('')
-    setBestseller(false)
-    setSizes([])
-    setTags('')
-    setDiscountType('none')
-    setDiscountValue(0)
-    setActive(true)
-    setImages([false, false, false, false])
-    setVariants([])
-  }
-
-  // -------- Variant Management --------
-  const addVariant = () => setVariants([...variants, { size: '', color: '', price: 0, stock: 0 }])
-  const updateVariant = (index, key, value) => {
-    const newVariants = [...variants]
-    newVariants[index][key] = value
-    setVariants(newVariants)
-  }
-  const removeVariant = (index) => setVariants(variants.filter((_, i) => i !== index))
+  };
 
   return (
-    <form onSubmit={onSubmitHandler} className="flex flex-col w-full items-start gap-3">
-      {/* Image Upload */}
-      <div>
-        <p className="mb-2 font-semibold">Upload Images</p>
-        <div className="flex gap-2 flex-wrap">
+    <div className="p-4 w-full">
+      <h2 className="text-xl font-semibold mb-4">Add New Product</h2>
+
+      <form onSubmit={handleAddProduct} className="flex flex-col gap-6">
+        <div className="flex flex-wrap gap-4">
+          <div>
+            <label className="block mb-1 font-semibold">Product Type</label>
+            <select
+              value={productType}
+              onChange={(e) => setProductType(e.target.value)}
+              className="border rounded p-2"
+            >
+              <option value="clothing">Clothing</option>
+              <option value="grocery">Grocery</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        {/* 🖼 Image Upload */}
+        <div className="flex flex-wrap gap-3">
           {images.map((img, i) => (
-            <label key={i} htmlFor={`image${i}`}>
+            <label key={i} className="cursor-pointer">
               <img
-                className="w-20 h-20 object-cover border rounded"
-                src={!img ? assets.upload_area : URL.createObjectURL(img)}
-                alt=""
+                src={img ? URL.createObjectURL(img) : assets.upload_area}
+                alt="preview"
+                className="w-20 h-20 object-cover rounded border"
               />
               <input
                 type="file"
-                id={`image${i}`}
+                accept="image/*"
                 hidden
-                onChange={(e) => {
-                  const file = e.target.files[0]
-                  if (file) {
-                    const newImgs = [...images]
-                    newImgs[i] = file
-                    setImages(newImgs)
-                  }
-                }}
+                onChange={(e) => handleImageChange(e, i)}
               />
             </label>
           ))}
         </div>
-      </div>
 
-      {/* Basic Info */}
-      <div className="w-full">
-        <p className="mb-2">Product Name</p>
-        <input
-          onChange={(e) => setName(e.target.value)}
-          value={name}
-          className="w-full max-w-[500px] px-3 py-2 border rounded"
-          type="text"
-          placeholder="Type here"
-          required
-        />
-      </div>
-
-      <div className="w-full">
-        <p className="mb-2">Product Description</p>
-        <textarea
-          onChange={(e) => setDescription(e.target.value)}
-          value={description}
-          className="w-full max-w-[500px] px-3 py-2 border rounded"
-          placeholder="Write the description"
-          required
-        />
-      </div>
-
-      {/* Category, Subcategory, Price, Stock */}
-      <div className="flex flex-wrap gap-4">
+        {/* Product Details */}
         <div>
-          <p className="mb-2">Category</p>
-          <select
-            value={category}
-            onChange={(e) => {
-              setCategory(e.target.value)
-              setSubCategory('')
-            }}
-            className="px-3 py-2 border rounded"
+          <label className="block mb-1">Product Name</label>
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="border rounded w-full p-2"
             required
-          >
-            <option value="">-- Select Category --</option>
-            {categoryOptions.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
+          />
         </div>
 
-        {category && (
+        <div>
+          <label className="block mb-1">Description</label>
+          <textarea
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            className="border rounded w-full p-2"
+            rows="3"
+          />
+        </div>
+
+        {/* Category */}
+        <div className="flex flex-wrap gap-4">
           <div>
-            <p className="mb-2">Sub-category</p>
+            <label className="block mb-1">Category</label>
             <select
-              value={subCategory}
-              onChange={(e) => setSubCategory(e.target.value)}
-              className="px-3 py-2 border rounded"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="border rounded p-2"
               required
             >
-              <option value="">-- Select Sub-category --</option>
-              {subCategoryOptions[category].map((sub) => (
-                <option key={sub} value={sub}>
-                  {sub}
-                </option>
-              ))}
+              <option value="">-- Select Category --</option>
+              {categories
+                .filter((cat) => cat.isActive)
+                .map((cat) => (
+                  <option key={cat._id} value={cat.name}>
+                    {cat.name}
+                  </option>
+                ))}
             </select>
           </div>
-        )}
 
-        <div>
-          <p className="mb-2">Price</p>
-          <input
-            type="number"
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-            className="px-3 py-2 border rounded"
-            placeholder="25"
-            required
-          />
-        </div>
-
-        <div>
-          <p className="mb-2">Stock</p>
-          <input
-            type="number"
-            value={stock}
-            onChange={(e) => setStock(e.target.value)}
-            className="px-3 py-2 border rounded"
-            placeholder="100"
-            required
-          />
-        </div>
-      </div>
-
-      {/* Sizes */}
-      {category === 'Clothing-Line' && (
-        <div>
-          <p className="mb-2">Available Sizes</p>
-          <div className="flex gap-3">
-            {['S', 'M', 'L', 'XL'].map((size) => (
-              <div
-                key={size}
-                onClick={() =>
-                  setSizes((prev) =>
-                    prev.includes(size)
-                      ? prev.filter((item) => item !== size)
-                      : [...prev, size]
-                  )
-                }
+          {subCategories.length > 0 && (
+            <div>
+              <label className="block mb-1">Subcategory</label>
+              <select
+                value={subcategory}
+                onChange={(e) => setSubcategory(e.target.value)}
+                className="border rounded p-2"
               >
-                <p
-                  className={`${
-                    sizes.includes(size) ? 'bg-pink-200' : 'bg-slate-200'
-                  } px-3 py-1 cursor-pointer rounded`}
-                >
-                  {size}
-                </p>
-              </div>
-            ))}
-          </div>
+                <option value="">-- Select Subcategory --</option>
+                {subCategories.map((sub) => (
+                  <option key={sub._id} value={sub.name}>
+                    {sub.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
-      )}
 
-      {/* Tags */}
-      <div className="w-full">
-        <p className="mb-2">Tags (comma separated)</p>
-        <input
-          value={tags}
-          onChange={(e) => setTags(e.target.value)}
-          className="w-full max-w-[500px] px-3 py-2 border rounded"
-          placeholder="e.g. eco, organic, summer"
-        />
-      </div>
-
-      {/* Discount */}
-      <div className="flex gap-4 items-center">
-        <div>
-          <p className="mb-2">Discount Type</p>
-          <select
-            value={discountType}
-            onChange={(e) => setDiscountType(e.target.value)}
-            className="px-3 py-2 border rounded"
-          >
-            <option value="none">None</option>
-            <option value="percent">Percent</option>
-            <option value="fixed">Fixed</option>
-          </select>
-        </div>
-        {discountType !== 'none' && (
+        {/* Price & Stock */}
+        <div className="flex flex-wrap gap-4">
           <div>
-            <p className="mb-2">Value</p>
+            <label className="block mb-1">Price (₹)</label>
             <input
               type="number"
-              value={discountValue}
-              onChange={(e) => setDiscountValue(e.target.value)}
-              className="px-3 py-2 border rounded w-24"
-              placeholder="10"
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              className={`border rounded p-2 ${productType === "grocery" ? "bg-gray-100 cursor-not-allowed" : ""}`}
+              disabled={productType === "grocery"}
+              required={productType !== "grocery"}
+              placeholder={productType === "grocery" ? "Disabled for grocery (use variants)" : "Enter price"}
             />
           </div>
-        )}
-      </div>
 
-      {/* Variants */}
-      <div className="w-full">
-        <p className="mb-2 font-semibold">Variants</p>
-        {variants.map((v, i) => (
-          <div key={i} className="flex gap-3 mb-2">
-            <input
-              value={v.size}
-              onChange={(e) => updateVariant(i, 'size', e.target.value)}
-              placeholder="Size"
-              className="border rounded px-2 py-1"
-            />
-            <input
-              value={v.color}
-              onChange={(e) => updateVariant(i, 'color', e.target.value)}
-              placeholder="Color"
-              className="border rounded px-2 py-1"
-            />
+          <div>
+            <label className="block mb-1">Stock</label>
             <input
               type="number"
-              value={v.price}
-              onChange={(e) => updateVariant(i, 'price', e.target.value)}
-              placeholder="Price"
-              className="border rounded px-2 py-1 w-20"
+              value={stock}
+              onChange={(e) => setStock(e.target.value)}
+              className={`border rounded p-2 ${productType === "grocery" ? "bg-gray-100 cursor-not-allowed" : ""}`}
+              disabled={productType === "grocery"}
+              required={productType !== "grocery"}
+              placeholder={productType === "grocery" ? "Disabled for grocery (use variants)" : "Enter stock"}
+            />
+          </div>
+        </div>
+
+
+        {/* Brand */}
+        <div>
+          <label className="block mb-1">Brand</label>
+          <input
+            type="text"
+            value={brand}
+            onChange={(e) => setBrand(e.target.value)}
+            className="border rounded w-full p-2"
+          />
+        </div>
+
+        {/* ✅ Conditional Inputs based on Product Type */}
+        <div className="flex flex-wrap gap-4">
+          {/* 🧍 Clothing → Show Sizes */}
+          {(productType === "clothing" || productType === "other") && (
+            <div>
+              <label className="block mb-1">Available Sizes</label>
+              <select
+                multiple
+                value={sizes}
+                onChange={(e) =>
+                  setSizes(Array.from(e.target.selectedOptions, (opt) => opt.value))
+                }
+                className="border rounded p-2 w-40"
+              >
+                {clothingSizes.map((sz) => (
+                  <option key={sz} value={sz}>
+                    {sz}
+                  </option>
+                ))}
+              </select>
+              <p className="text-xs text-gray-500">Hold Ctrl (Windows) or Cmd (Mac) to select multiple</p>
+            </div>
+          )}
+
+          {/* 🧺 Grocery or Other → Show Unit */}
+          {/* 🧺 Grocery or Other → Show Variants (Qty + Unit + Price + Stock) */}
+          {(productType === "grocery" || productType === "other") && (
+            <div>
+              <label className="block mb-1 font-semibold">Product Variants</label>
+              <div className="flex flex-wrap gap-2 mb-3">
+                <input
+                  type="number"
+                  placeholder="Qty (e.g. 500)"
+                  value={variantQty}
+                  onChange={(e) => setVariantQty(e.target.value)}
+                  className="border rounded p-2 w-24"
+                />
+                <select
+                  value={variantUnit}
+                  onChange={(e) => setVariantUnit(e.target.value)}
+                  className="border rounded p-2 w-24"
+                >
+                  <option value="">Unit</option>
+                  {unitOptions.map((u) => (
+                    <option key={u} value={u}>
+                      {u}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="number"
+                  placeholder="Price (₹)"
+                  value={variantPrice}
+                  onChange={(e) => setVariantPrice(e.target.value)}
+                  className="border rounded p-2 w-28"
+                />
+                <input
+                  type="number"
+                  placeholder="Stock"
+                  value={variantStock}
+                  onChange={(e) => setVariantStock(e.target.value)}
+                  className="border rounded p-2 w-24"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (variantQty && variantUnit && variantPrice) {
+                      setVariants((prev) => [
+                        ...prev,
+                        {
+                          quantity: Number(variantQty),
+                          unit: variantUnit,
+                          price: Number(variantPrice),
+                          stock: Number(variantStock) || 0,
+                        },
+                      ]);
+                      setVariantQty("");
+                      setVariantUnit("");
+                      setVariantPrice("");
+                      setVariantStock("");
+                    }
+                  }}
+                  className="bg-blue-600 text-white px-3 rounded"
+                >
+                  Add
+                </button>
+              </div>
+
+              {/* Display all variants */}
+              {variants.length > 0 && (
+                <ul className="text-sm text-gray-700 list-disc pl-5">
+                  {variants.map((v, i) => (
+                    <li key={i} className="flex justify-between items-center">
+                      <span>
+                        {v.quantity} {v.unit} — ₹{v.price} (Stock: {v.stock})
+                      </span>
+                      <button
+                        type="button"
+                        className="text-red-500 text-xs"
+                        onClick={() =>
+                          setVariants(variants.filter((_, idx) => idx !== i))
+                        }
+                      >
+                        ✕
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+          {/* ⚖️ Only Other → Show Weight */}
+          {productType === "other" && (
+            <div>
+              <label className="block mb-1">Weight</label>
+              <input
+                type="number"
+                value={weight}
+                onChange={(e) => setWeight(e.target.value)}
+                placeholder="e.g. 500"
+                className="border rounded p-2"
+              />
+            </div>
+          )}
+        </div>
+
+        {/* Expiry Date & Material */}
+        <div className="flex flex-wrap gap-4">
+          <div>
+            <label className="block mb-1">Expiry Date</label>
+            <input
+              type="date"
+              value={expiryDate}
+              onChange={(e) => setExpiryDate(e.target.value)}
+              className="border rounded p-2"
+            />
+          </div>
+          <div>
+            <label className="block mb-1">Material</label>
+            <input
+              type="text"
+              value={material}
+              onChange={(e) => setMaterial(e.target.value)}
+              placeholder="Cotton, Plastic, etc."
+              className="border rounded p-2"
+            />
+          </div>
+        </div>
+
+        {/* Attributes Section */}
+        <div>
+          <label className="block mb-1">Custom Attributes</label>
+          <div className="flex gap-2 mb-2">
+            <input
+              type="text"
+              placeholder="Key (e.g. color)"
+              value={attributeKey}
+              onChange={(e) => setAttributeKey(e.target.value)}
+              className="border rounded p-2 flex-1"
             />
             <input
-              type="number"
-              value={v.stock}
-              onChange={(e) => updateVariant(i, 'stock', e.target.value)}
-              placeholder="Stock"
-              className="border rounded px-2 py-1 w-20"
+              type="text"
+              placeholder="Value (e.g. red)"
+              value={attributeValue}
+              onChange={(e) => setAttributeValue(e.target.value)}
+              className="border rounded p-2 flex-1"
             />
             <button
               type="button"
-              onClick={() => removeVariant(i)}
-              className="text-red-500"
+              onClick={addAttribute}
+              className="bg-blue-600 text-white px-3 rounded"
             >
-              ✕
+              Add
             </button>
           </div>
-        ))}
+          <ul className="text-sm text-gray-700">
+            {Object.entries(attributes).map(([key, value]) => (
+              <li key={key}>
+                <b>{key}</b>: {value}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Bestseller & Featured */}
+        <div className="flex gap-6 items-center">
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={isBestseller}
+              onChange={() => setIsBestseller(!isBestseller)}
+            />
+            Bestseller
+          </label>
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={isFeatured}
+              onChange={() => setIsFeatured(!isFeatured)}
+            />
+            Featured
+          </label>
+        </div>
+
         <button
-          type="button"
-          onClick={addVariant}
-          className="bg-blue-500 text-white px-3 py-1 rounded"
+          type="submit"
+          className="bg-green-600 text-white py-2 rounded hover:bg-green-700 transition"
         >
-          + Add Variant
+          Add Product
         </button>
-      </div>
+      </form>
+    </div>
+  );
+};
 
-      {/* Visibility */}
-      <div className="flex gap-2 mt-2 items-center">
-        <input
-          type="checkbox"
-          checked={active}
-          onChange={() => setActive(!active)}
-          id="active"
-        />
-        <label htmlFor="active">Visible on Store</label>
-      </div>
-
-      {/* Bestseller */}
-      <div className="flex gap-2 mt-2">
-        <input
-          type="checkbox"
-          checked={bestseller}
-          onChange={() => setBestseller(!bestseller)}
-          id="bestseller"
-        />
-        <label htmlFor="bestseller">Add to Bestseller</label>
-      </div>
-
-      {/* Bulk Upload */}
-      <div className="mt-4 flex items-center gap-3">
-        <input type="file" accept=".csv" onChange={(e) => setBulkFile(e.target.files[0])} />
-        <button
-          type="button"
-          onClick={handleBulkUpload}
-          className="bg-purple-600 text-white px-3 py-2 rounded"
-        >
-          Bulk Upload
-        </button>
-      </div>
-
-      <button type="submit" className="w-28 py-3 mt-4 bg-black text-white">
-        Add
-      </button>
-    </form>
-  )
-}
-
-export default Add
+export default Add;

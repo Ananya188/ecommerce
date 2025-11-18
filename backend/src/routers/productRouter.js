@@ -1,6 +1,6 @@
 import express from "express";
 import { logActivity } from "../middleware/activityLogger.js";
-import { addProduct, getBestSellers, listProducts, removeProduct, singleProduct } from "../controllers/productController.js";
+import { addProduct, getBestSellers, listProducts, removeProduct, singleProduct, updateProduct } from "../controllers/productController.js";
 import { authorizeRoles, authUser } from "../middleware/auth.js";
 import upload from "../middleware/multer.js";
 
@@ -44,5 +44,8 @@ productRouter.delete(
   "/:id",
   authUser,
   authorizeRoles("admin"),logActivity("Remove Product"),removeProduct);
+
+  // update 
+  productRouter.put("/update/:id",authUser,authorizeRoles("admin"),logActivity("Update Product"),upload.any(),updateProduct);
 
 export default productRouter;

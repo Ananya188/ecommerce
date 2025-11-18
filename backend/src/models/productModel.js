@@ -17,12 +17,7 @@ const productSchema = new Schema(
     },
     price: {
       type: Number,
-      required: [true, "Price is required"],
       min: [0, "Price cannot be negative"],
-    },
-    discountPrice: {
-      type: Number,
-      min: [0, "Discount price cannot be negative"],
     },
     category: {
       type: mongoose.Schema.Types.ObjectId,
@@ -72,19 +67,21 @@ const productSchema = new Schema(
     // 🟢 NEW: To support multiple product types (clothing, grocery, accessories)
     productType: {
       type: String,
-      enum: ["clothing", "grocery", "accessory", "home", "other"],
+      enum: ["clothing", "grocery", "other"],
       default: "other",
     },
-
-    // 🟢 NEW: For grocery items (e.g., 1kg rice, 500ml oil)
-    unit: {
-      type: String,
-      trim: true, // e.g., "kg", "g", "L", "ml", "pcs"
-    },
-    weight: {
+    variants: [
+      {
+        quantity: { type: Number, required: true },
+        unit: { type: String, required: true },
+        price: { type: Number, required: true },
+        stock: { type: Number, default: 0 },
+      }
+    ],
+    weight: [{
       type: Number, // numeric value, e.g., 1 for 1kg
       min: [0, "Weight cannot be negative"],
-    },
+    }],
 
     // 🟢 NEW: Expiry date for perishable goods
     expiryDate: {

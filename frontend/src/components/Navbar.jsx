@@ -149,7 +149,8 @@ const Navbar = () => {
             </div>
 
             <NavLink className="py-3 pl-6 border-b" to="/" onClick={() => setVisible(false)}>HOME</NavLink>
-            <NavLink className="py-3 pl-6 border-b" to="/collection" onClick={() => setVisible(false)}>COLLECTION</NavLink>
+            <NavLink className="py-3 pl-6 border-b uppercase" to="/collection" onClick={() => setVisible(false)}>Fashionista</NavLink>
+            <NavLink className="py-3 pl-6 border-b uppercase" to="/industry" onClick={() => setVisible(false)}>InduGuard</NavLink>
             <NavLink className="py-3 pl-6 border-b" to="/about" onClick={() => setVisible(false)}>ABOUT US</NavLink>
             <NavLink className="py-3 pl-6 border-b" to="/contact" onClick={() => setVisible(false)}>CONTACT</NavLink>
 
@@ -170,10 +171,11 @@ const Navbar = () => {
       {!hideMenuLinks.includes(location.pathname) && (
         <nav className='hidden sm:flex justify-center mt-2'>
           <ul className='flex gap-10 text-sm text-gray-700'>
-            <NavLink to='/' className="flex flex-col items-center gap-1">HOME</NavLink>
-            <NavLink to='/collection' className="flex flex-col items-center gap-1">COLLECTION</NavLink>
-            <NavLink to='/about' className="flex flex-col items-center gap-1">ABOUT US</NavLink>
-            <NavLink to='/contact' className="flex flex-col items-center gap-1">CONTACT</NavLink>
+            <NavLink to='/' className="flex flex-col items-center gap-1 uppercase">Dawn</NavLink>
+            <NavLink to='/collection' className="flex flex-col items-center gap-1 uppercase">Fashionista</NavLink>
+            <NavLink to='/industry' className="flex flex-col items-center gap-1 uppercase">InduGuard</NavLink>
+            <NavLink to='/about' className="flex flex-col items-center gap-1 uppercase">About Us</NavLink>
+            <NavLink to='/contact' className="flex flex-col items-center gap-1 uppercase">Contact</NavLink>
           </ul>
         </nav>
       )}

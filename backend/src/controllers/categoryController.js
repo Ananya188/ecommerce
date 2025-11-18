@@ -1,8 +1,12 @@
+
 import logger from '../config/logger.js';
 import Category from '../models/categoryModels.js';
+import Product from '../models/productModel.js';
 
 
-// 🟢 Create a new category
+/**
+ * 🟢 Create a new category
+ */
 export const createCategory = async (req, res) => {
     try {
         const { name, description, isActive, subcategories } = req.body;
@@ -32,8 +36,9 @@ export const createCategory = async (req, res) => {
     }
 };
 
-
-// 🔹 Get all categories with optional parent filter
+/**
+ * 🔹 Get all categories
+ */
 export const getCategories = async (req, res) => {
     try {
         const categories = await Category.find().sort({ createdAt: -1 });
@@ -50,10 +55,12 @@ export const getCategories = async (req, res) => {
     }
 };
 
-// 🔹 Get single category by ID
+/**
+ * 🔹 Get single category by ID
+ */
 export const getCategoryById = async (req, res) => {
     try {
-        const category = await Category.findById(req.params.id).populate('subcategories');
+        const category = await Category.findById(req.params.id);
 
         if (!category) {
             logger.warn(`Category not found: ${req.params.id}`);
@@ -61,14 +68,16 @@ export const getCategoryById = async (req, res) => {
         }
 
         logger.info(`Fetched category: ${category._id}`);
-        res.json(category);
+        res.json({ success: true, data: category });
     } catch (error) {
         logger.error(`Failed to fetch category: ${req.params.id}`, error);
         res.status(500).json({ message: error.message });
     }
 };
 
-// 🟡 Update a category
+/**
+ * 🟡 Update a category
+ */
 export const updateCategory = async (req, res) => {
     try {
         const { name, description, isActive } = req.body;
@@ -93,7 +102,9 @@ export const updateCategory = async (req, res) => {
     }
 };
 
-// 🟢 Add a new subcategory inside a category
+/**
+ * 🟢 Add a new subcategory inside a category
+ */
 export const addSubcategory = async (req, res) => {
     try {
         const { name, description, isActive } = req.body;
@@ -104,12 +115,7 @@ export const addSubcategory = async (req, res) => {
             return res.status(404).json({ success: false, message: 'Category not found' });
         }
 
-        const newSub = {
-            name,
-            description,
-            isActive: isActive !== undefined ? isActive : true,
-        };
-
+        const newSub = { name, description, isActive: isActive !== undefined ? isActive : true };
         category.subcategories.push(newSub);
         await category.save();
 
@@ -125,12 +131,15 @@ export const addSubcategory = async (req, res) => {
     }
 };
 
-// 🟡 Update a specific subcategory inside a category
+/**
+ * 🟡 Update a specific subcategory AND update all linked products
+ */
 export const updateSubcategory = async (req, res) => {
     try {
         const { subcategoryId } = req.params;
         const { name, description, isActive } = req.body;
 
+        // Find the category containing this subcategory
         const category = await Category.findOne({ 'subcategories._id': subcategoryId });
         if (!category) {
             logger.warn(`Subcategory not found: ${subcategoryId}`);
@@ -140,21 +149,46 @@ export const updateSubcategory = async (req, res) => {
         const sub = category.subcategories.id(subcategoryId);
         if (!sub) return res.status(404).json({ success: false, message: 'Subcategory not found' });
 
+        // Update subcategory
         sub.name = name || sub.name;
         sub.description = description || sub.description;
         if (isActive !== undefined) sub.isActive = isActive;
+        // Auto-update slug
+        sub.slug = sub.name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]+/g, '');
 
         await category.save();
 
+        // Update all products referencing this subcategory
+        await Product.updateMany(
+            { subcategory: subcategoryId },
+            {
+                $set: {
+                    'attributes.subcategoryName': sub.name,
+                    'attributes.subcategorySlug': sub.slug,
+                },
+            }
+        );
+
+        // Fetch updated products
+        const products = await Product.find({ subcategory: subcategoryId })
+            .populate({ path: 'category', select: 'name slug' });
+
         logger.info(`Updated subcategory: ${subcategoryId}`);
-        res.json({ success: true, message: 'Subcategory updated successfully', data: category });
+        res.json({
+            success: true,
+            message: 'Subcategory updated successfully',
+            updatedSubcategory: sub,
+            products,
+        });
     } catch (error) {
         logger.error(`Failed to update subcategory: ${req.params.subcategoryId}`, error);
         res.status(500).json({ success: false, message: error.message });
     }
 };
 
-// 🔴 Delete a subcategory inside a category
+/**
+ * 🔴 Delete a subcategory
+ */
 export const deleteSubcategory = async (req, res) => {
     try {
         const { subcategoryId } = req.params;
@@ -170,6 +204,12 @@ export const deleteSubcategory = async (req, res) => {
         );
         await category.save();
 
+        // Optionally, you could also mark related products as inactive
+        await Product.updateMany(
+            { subcategory: subcategoryId },
+            { $set: { 'attributes.subcategoryActive': false } }
+        );
+
         logger.info(`Deleted subcategory: ${subcategoryId}`);
         res.json({ success: true, message: 'Subcategory deleted successfully', data: category });
     } catch (error) {
@@ -178,9 +218,9 @@ export const deleteSubcategory = async (req, res) => {
     }
 };
 
-
-
-// 🔴 Delete a category
+/**
+ * 🔴 Delete a category
+ */
 export const deleteCategory = async (req, res) => {
     try {
         const category = await Category.findById(req.params.id);
@@ -190,6 +230,13 @@ export const deleteCategory = async (req, res) => {
         }
 
         await category.deleteOne();
+
+        // Optionally, mark all products under this category as inactive
+        await Product.updateMany(
+            { category: category._id },
+            { $set: { 'attributes.categoryActive': false } }
+        );
+
         logger.info(`Deleted category: ${category._id}`);
         res.json({ success: true, message: 'Category deleted successfully' });
     } catch (error) {
@@ -198,7 +245,9 @@ export const deleteCategory = async (req, res) => {
     }
 };
 
-// 🔍 Search categories by text
+/**
+ * 🔍 Search categories by text
+ */
 export const searchCategories = async (req, res) => {
     try {
         const { q } = req.query;

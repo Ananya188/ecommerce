@@ -2,11 +2,17 @@ import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 import crypto from "crypto";
 
+
 // 🔹 Address Sub-Schema
 export const addressSchema = new mongoose.Schema(
   {
+    phone: {
+      type: String,
+      match: [/^[0-9]{10}$/, "Phone number must be 10 digits"],
+    },
     street: { type: String, trim: true },
     city: { type: String, trim: true },
+    landmark:{type:String},
     state: { type: String, trim: true },
     postalCode: { type: String, trim: true },
     country: { type: String, trim: true },
@@ -37,10 +43,6 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, "Password is required"],
       select: false,
-    },
-    phone: {
-      type: String,
-      match: [/^[0-9]{10}$/, "Phone number must be 10 digits"],
     },
     address: addressSchema,
     role: {
@@ -78,14 +80,6 @@ userSchema.methods.hasRole = function (requiredRole) {
   return userLevel >= requiredLevel;
 };
 
-// 🔹 Generate Verification Token (for email verification)
-userSchema.methods.getVerificationToken = function () {
-  const verificationToken = crypto.randomBytes(32).toString("hex");
-  this.verificationToken = crypto.createHash("sha256")
-    .update(verificationToken)
-    .digest("hex");
-  return verificationToken;
-};
 
 // 🔹 Generate Reset Password Token (valid for 10 minutes)
 userSchema.methods.getResetPasswordToken = function () {

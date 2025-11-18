@@ -5,7 +5,7 @@ import { assets } from '../assets/frontend_assets/asset'
 const Hero = () => {
   // Replace with multiple images for slider
   const sliderImages = [
-    assets.logo,
+     "https://picsum.photos/600/400?random=2",
     assets.about_img,
     "https://picsum.photos/600/400?random=2",
     "https://picsum.photos/600/400?random=3",

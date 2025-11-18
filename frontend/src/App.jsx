@@ -16,16 +16,18 @@ import { ToastContainer, toast } from 'react-toastify';
 import ComingSoon from './pages/ComingSoon'
 import FAQ from './pages/FAQ'
 import Profile from './pages/Profile'
+import Industry from './pages/Industry'
 
 const App = () => {
   return (
-    <div className='px-4 sm:px-[5vw] md:px-[3vw] '>
+    <div className='px-4 sm:px-[5vw] md:px-[5vw] '>
       <ToastContainer />
       <Navbar />
       <SeachBar />
       <Routes>
           <Route path='/' element={<Home/>}/>
           <Route path='/collection' element={<Collection/>} />
+          <Route path='/industry' element={<Industry />}/>
           <Route path='/about' element={<About/>} />
           <Route path='/contact' element={<Contact/>}/>
           <Route path='/products/:productId' element={<Product/>}/>
